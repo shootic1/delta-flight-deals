@@ -1,0 +1,93 @@
+{
+  "brand": "Flight Finder",
+  "legalName": "Aerodrome Flyers Technology LTD",
+  "phone": "(888) 910-0597",
+  "callHours": "",
+  "supportEmail": "",
+  "accentColor": "#FF8A5B",
+  "theme": "teal",
+  "resultsSite": "https://www.cheapticketsdeal.com",
+  "privacyUrl": "https://www.cheapticketsdeal.com/privacy-policy",
+  "termsUrl": "https://www.cheapticketsdeal.com/terms-and-conditions",
+  "hideFromSearchEngines": true,
+  "airline": {
+    "name": "Delta Air Lines",
+    "shortName": "Delta",
+    "website": "delta.com",
+    "loyaltyProgram": "SkyMiles",
+    "legalName": "Delta Air Lines, Inc."
+  },
+  "popularAirports": [
+    "ATL",
+    "JFK",
+    "DTW",
+    "MSP",
+    "SLC",
+    "LAX",
+    "SEA",
+    "BOS"
+  ],
+  "destinations": [
+    {
+      "code": "ATL",
+      "city": "Atlanta",
+      "text": "Hartsfield-Jackson Atlanta International, a short train ride from downtown.",
+      "image": "dest-atlanta.jpg"
+    },
+    {
+      "code": "JFK",
+      "city": "New York",
+      "text": "John F. Kennedy International, in Queens, with AirTrain links to the subway.",
+      "image": "dest-new-york.jpg"
+    },
+    {
+      "code": "SLC",
+      "city": "Salt Lake City",
+      "text": "Salt Lake City International, close to downtown and the Wasatch ski resorts.",
+      "image": "dest-salt-lake-city.jpg"
+    },
+    {
+      "code": "LAX",
+      "city": "Los Angeles",
+      "text": "Los Angeles International, on the coast near the beach cities.",
+      "image": "dest-los-angeles.jpg"
+    }
+  ],
+  "deals": {
+    "found": "2026-12-06",
+    "depart": "2027-01-19",
+    "return": "2027-01-26",
+    "fares": [
+      {
+        "from": "ATL",
+        "to": "FLL",
+        "price": 167
+      },
+      {
+        "from": "ATL",
+        "to": "MCO",
+        "price": 169
+      },
+      {
+        "from": "DTW",
+        "to": "ATL",
+        "price": 209
+      },
+      {
+        "from": "ATL",
+        "to": "LGA",
+        "price": 229
+      },
+      {
+        "from": "MSP",
+        "to": "ATL",
+        "price": 229
+      },
+      {
+        "from": "SEA",
+        "to": "SLC",
+        "price": 307
+      }
+    ]
+  }
+}

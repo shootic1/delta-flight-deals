@@ -1,0 +1,9 @@
+{
+  "name": "delta-flight-deals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Delta Air Lines flight deals landing page for call ads on Google and Bing.",
+  "scripts": {
+    "build": "node build.js"
+  }
+}
