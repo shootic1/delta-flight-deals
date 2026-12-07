@@ -63,7 +63,12 @@ class Component extends DCLogic {
         ['SJU', 'San Juan', 'PR', 'Luis Munoz Marin International'], ['SLC', 'Salt Lake City', 'UT', 'Salt Lake City International'],
         ['SMF', 'Sacramento', 'CA', 'Sacramento International'], ['SNA', 'Orange County', 'CA', 'John Wayne Airport'],
         ['STL', 'St. Louis', 'MO', 'St. Louis Lambert International'], ['TPA', 'Tampa', 'FL', 'Tampa International'],
-        ['TUL', 'Tulsa', 'OK', 'Tulsa International'], ['TUS', 'Tucson', 'AZ', 'Tucson International']
+        ['TUL', 'Tulsa', 'OK', 'Tulsa International'], ['TUS', 'Tucson', 'AZ', 'Tucson International'],
+        ['HND', 'Tokyo', 'Japan', 'Haneda Airport'], ['NRT', 'Tokyo', 'Japan', 'Narita International'],
+        ['KIX', 'Osaka', 'Japan', 'Kansai International'], ['ITM', 'Osaka', 'Japan', 'Osaka Itami'],
+        ['NGO', 'Nagoya', 'Japan', 'Chubu Centrair International'], ['FUK', 'Fukuoka', 'Japan', 'Fukuoka Airport'],
+        ['CTS', 'Sapporo', 'Japan', 'New Chitose Airport'], ['OKA', 'Okinawa', 'Japan', 'Naha Airport'],
+        ['HIJ', 'Hiroshima', 'Japan', 'Hiroshima Airport']
       ].map((a) => ({ code: a[0], city: a[1], st: a[2], name: a[3], hay: a.join(' ').toLowerCase() }));
     }
     return this._ap;
@@ -306,13 +311,13 @@ class Component extends DCLogic {
     const dd = this.dealData(), dealsLive = !!dd.found && !!dd.depart && !!dd.ret && dd.depart >= this.today();
     const longDay = (k) => this.parts(k).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     const air = this.props.airline || {};
-    const phone = this.phone(), telHref = this.tel(), accent = this.props.accent ?? '#FFB020', brand = this.brand(), site = this.resultsOrigin();
+    const phone = this.phone(), telHref = this.tel(), accent = this.props.accent ?? '#FFB020', accentL = this.props.accentL || accent, accentLInk = this.props.accentLInk || '#0A1730', brand = this.brand(), site = this.resultsOrigin();
     const allDeals = (dealsLive ? dd.list : []).map((r) => {
       const name = this.ap(r[0]).city + ' to ' + this.ap(r[1]).city;
       return {
-        a: r[0], b: r[1], from: this.ap(r[0]).city, name: name, price: '$' + r[2], dates: this.short(dd.depart) + ' to ' + this.short(dd.ret),
+        a: r[0], b: r[1], from: this.ap(r[0]).city, name: name, price: '$' + Number(r[2]).toLocaleString('en-US'), dates: this.short(dd.depart) + ' to ' + this.short(dd.ret),
         url: this.dealUrl(r[0], r[1], dd.depart, dd.ret), aria: 'View deal: ' + name + ', round trip from $' + r[2],
-        tel: telHref, accent: accent, callAria: 'Call a travel expert about the ' + name + ' deal',
+        tel: telHref, accent: accentL, ink: accentLInk, callAria: 'Call a travel expert about the ' + name + ' deal',
         other: () => this.go(r[1], r[0])
       };
     });
@@ -331,10 +336,11 @@ class Component extends DCLogic {
     else if (s.from && s.to && datesDone) tripHint = 'Ready to search: ' + fa.city + ' to ' + ta.city + ', ' + (rt ? this.short(s.depart) + ' to ' + this.short(s.ret) : this.short(s.depart) + ', one way') + ', ' + total + (total === 1 ? ' traveler' : ' travelers') + '.';
 
     return {
-      accent: accent, brand: brand, brandHome: brand + ' home', legal: this.legal(), hours: this.hours(), hasHours: !!this.hours(),
+      accent: accent, accentL: accentL, accentLInk: accentLInk, brand: brand, brandHome: brand + ' home', legal: this.legal(), hours: this.hours(), hasHours: !!this.hours(),
       email: String(this.props.supportEmail || ''), mailHref: 'mailto:' + String(this.props.supportEmail || ''), hasEmail: !!String(this.props.supportEmail || '').trim(),
       privacyUrl: this.props.privacyUrl || site + '/privacy-policy', termsUrl: this.props.termsUrl || site + '/terms-and-conditions',
       airline: air.name || '', airlineShort: air.shortName || air.name || '', airlineSite: air.website || '', loyalty: air.loyaltyProgram || 'frequent flyer', airlineLegal: air.legalName || air.name || '',
+      routesText: air.routesText || 'on popular U.S. routes', areaText: air.areaText || 'across the United States',
       dests: (this.props.destinations || []).filter((d) => this.ap(d.code)).map((d) => ({ code: d.code, city: d.city, text: d.text || '', img: 'images/' + d.image, cta: 'Search flights to ' + d.city, pick: () => this.go(d.code) })),
       openMenu: s.open === 'menu', toggleMenu: () => this.setState({ open: s.open === 'menu' ? null : 'menu' }),
       closeAll: () => this.setState({ open: null }),

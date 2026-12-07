@@ -40,27 +40,37 @@ destinations.forEach((d) => {
 // ---- colour theme ------------------------------------------------------------
 // "navy" is the look the source files are written in. Any other theme is a list of colour swaps in src/themes.
 const themeName = String(cfg.theme || 'navy').trim().toLowerCase();
-let themeColors = {};
+let themeColors = {}, themeText = {};
 if (themeName !== 'navy') {
   const themeFile = path.join(SRC, 'themes', themeName + '.json');
   const known = ['navy'].concat(fs.existsSync(path.join(SRC, 'themes')) ? fs.readdirSync(path.join(SRC, 'themes')).filter((f) => /\.json$/.test(f)).map((f) => f.replace(/\.json$/, '')) : []);
   if (!/^[a-z0-9-]+$/.test(themeName) || !fs.existsSync(themeFile)) fail('"theme" is "' + cfg.theme + '", which is not a theme this site has. Use one of: ' + known.join(', ') + '.');
-  try { themeColors = JSON.parse(fs.readFileSync(themeFile, 'utf8')).colors || {}; }
+  try { const th = JSON.parse(fs.readFileSync(themeFile, 'utf8')); themeColors = th.colors || {}; themeText = th.text || {}; }
   catch (e) { fail('src/themes/' + themeName + '.json is not valid JSON (' + e.message + ').'); }
 }
 const toHex = (r, g, b) => '#' + [r, g, b].map((v) => Number(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+// A colour that is the colour of words ("color: #...") can have its own swap, so dark surfaces and text can differ.
 const paint = (text) => {
   if (!Object.keys(themeColors).length) return text;
+  const pick = (isText, hex) => (isText && themeText[hex]) || themeColors[hex];
   return text
-    .replace(/(#|%23)([0-9a-fA-F]{6})\b/g, (m, mark, hex) => { const to = themeColors['#' + hex.toUpperCase()]; return to ? mark + to.slice(1) : m; })
-    .replace(/(rgba?\(\s*)(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g, (m, open, r, g, b) => {
-      const to = themeColors[toHex(r, g, b)];
-      return to ? open + [1, 3, 5].map((i) => parseInt(to.slice(i, i + 2), 16)).join(',') : m;
+    .replace(/((?:^|[;{"'\s])color\s*:\s*)?(#|%23)([0-9a-fA-F]{6})\b/g, (m, prop, mark, hex) => { const to = pick(!!prop, '#' + hex.toUpperCase()); return to ? (prop || '') + mark + to.slice(1) : m; })
+    .replace(/((?:^|[;{"'\s])color\s*:\s*)?(rgba?\(\s*)(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g, (m, prop, open, r, g, b) => {
+      const to = pick(!!prop, toHex(r, g, b));
+      return to ? (prop || '') + open + [1, 3, 5].map((i) => parseInt(to.slice(i, i + 2), 16)).join(',') : m;
     });
 };
+// Words on a button: dark on a light button, white on a dark one.
+const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+const isLight = (hex) => { const c = [1, 3, 5].map((i) => parseInt(String(hex).slice(i, i + 2), 16)); return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]) > 0.3; };
+const isHex = (v) => /^#[0-9a-fA-F]{6}$/.test(String(v || ''));
+const accent = cfg.accentColor || '#FFB020';
+const accentOnLight = cfg.accentOnLightColor || accent;
+if (!isHex(accent) || !isHex(accentOnLight)) fail('"accentColor" and "accentOnLightColor" must be colours written like #FFB020.');
+const inkFor = (hex) => (isLight(hex) ? paint('color: #0A1730').replace('color: ', '') : '#FFFFFF');
 
 const props = {
-  brand: cfg.brand, legal: cfg.legalName, phone: cfg.phone, hours: cfg.callHours || '', accent: cfg.accentColor || '#FFB020',
+  brand: cfg.brand, legal: cfg.legalName, phone: cfg.phone, hours: cfg.callHours || '', accent: accent, accentInk: inkFor(accent), accentL: accentOnLight, accentLInk: inkFor(accentOnLight),
   supportEmail: cfg.supportEmail || '', resultsSite: cfg.resultsSite, privacyUrl: cfg.privacyUrl || '', termsUrl: cfg.termsUrl || '',
   airline: airline, popularAirports: cfg.popularAirports || [], destinations: destinations,
   deals: { found: deals.found, depart: deals.depart, 'return': deals['return'], fares: fares }

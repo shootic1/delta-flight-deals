@@ -33,8 +33,8 @@
 <div class="hero-copy">
 <p style="margin: 0 0 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: {{accent}}">EXPLORE FLIGHT DEALS</p>
 <h1 class="dsp" style="margin: 0; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; color: #FFFFFF">{{ airline }} Flight Deals</h1>
-<sc-if value="{{ hasDeals }}" hint-placeholder-val="{{ true }}"><p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #D5DEF2">Call a {{ brand }} travel expert or search online. Round-trip {{ airlineShort }} fares from <strong style="color: #FFFFFF">{{ lowFare }}</strong> on popular U.S. routes.</p></sc-if>
-<sc-if value="{{ noDeals }}" hint-placeholder-val="{{ false }}"><p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #D5DEF2">Call a {{ brand }} travel expert or search online for {{ airline }} flights across the United States.</p></sc-if>
+<sc-if value="{{ hasDeals }}" hint-placeholder-val="{{ true }}"><p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #D5DEF2">Call a {{ brand }} travel expert or search online. Round-trip {{ airlineShort }} fares from <strong style="color: #FFFFFF">{{ lowFare }}</strong> {{ routesText }}.</p></sc-if>
+<sc-if value="{{ noDeals }}" hint-placeholder-val="{{ false }}"><p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #D5DEF2">Call a {{ brand }} travel expert or search online for {{ airline }} flights {{ areaText }}.</p></sc-if>
 <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 24px">
 <a href="{{ telHref }}" class="hero-call" style="background: {{accent}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em">CALL A TRAVEL EXPERT</span><span class="dsp" style="display: block; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">{{ phone }}</span></span></a>
 <a href="#search" class="hero-alt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.600-3.600"></path></svg>Search flights online</a>
@@ -157,7 +157,7 @@
 </sc-if>
 </div>
 
-<button type="button" class="cta" style="background: {{accent}}" disabled="{{ loading }}" onClick="{{ submit }}">
+<button type="button" class="cta" style="background: {{accentL}}; color: {{accentLInk}}" disabled="{{ loading }}" onClick="{{ submit }}">
 <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; stroke-width: 2.4"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.600-3.600"></path></svg><span>Search Flights</span></sc-if>
 <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span><span>Searching</span></sc-if>
 </button>
@@ -204,7 +204,7 @@
 <p class="deal-dates"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>{{ d.dates }}</p>
 <div class="perf"></div>
 <div><span class="deal-from">From</span><span class="deal-price dsp">{{ d.price }}</span><span class="deal-per">per person, round trip</span></div>
-<div class="deal-btns"><a class="deal-call" href="{{ d.tel }}" aria-label="{{ d.callAria }}" style="background: {{ d.accent }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>Call for this deal</a><a class="deal-go" href="{{ d.url }}" aria-label="{{ d.aria }}">View online<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+<div class="deal-btns"><a class="deal-call" href="{{ d.tel }}" aria-label="{{ d.callAria }}" style="background: {{ d.accent }}; color: {{ d.ink }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>Call for this deal</a><a class="deal-go" href="{{ d.url }}" aria-label="{{ d.aria }}">View online<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 <div class="deal-links"><button type="button" class="deal-alt" onClick="{{ d.other }}">Other dates for this route</button></div>
 </article>
 </sc-for>
@@ -219,7 +219,7 @@
 <ul class="why"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg>Groups of 10 or more</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg>Trips to more than one city</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg>Questions about fare rules, bags or changes</li></ul>
 </div>
 <div style="flex: 0 1 340px; display: flex; flex-direction: column; gap: 10px">
-<a href="{{ telHref }}" class="call-big" style="background: {{accent}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg><span><span style="display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em">CALL A TRAVEL EXPERT</span><span class="dsp" style="display: block; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">{{ phone }}</span></span></a>
+<a href="{{ telHref }}" class="call-big" style="background: {{accentL}}; color: {{accentLInk}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg><span><span style="display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em">CALL A TRAVEL EXPERT</span><span class="dsp" style="display: block; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">{{ phone }}</span></span></a>
 <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #51607A">You'll reach {{ brand }}, an independent travel agency. We are not {{ airline }}.</p>
 <sc-if value="{{ hasHours }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13.5px; font-weight: 600; color: #0A1730">Phone lines open {{ hours }}.</p></sc-if>
 </div>

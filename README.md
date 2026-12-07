@@ -34,11 +34,12 @@ Edit `site.config.json`. You can do this on GitHub with the pencil button.
 | `phone` | The number behind every call button, for example `(888) 910-0597`. |
 | `callHours` | Shown as "Phone lines open ...". Leave as `""` to hide it. Example: `"8 AM to 11 PM ET, every day"`. |
 | `supportEmail` | Email shown in the help and about sections. Leave as `""` to hide it. |
-| `accentColor` | Colour of the call and search buttons. |
-| `theme` | Colour theme of the whole page: `navy` or `teal`. The pictures in `src/images` are not recoloured, so swap them too if you change this. |
+| `accentColor` | Colour of the call buttons. |
+| `accentOnLightColor` | Optional. A different colour for the call and search buttons that sit on white or pale backgrounds. Leave it out to use `accentColor` everywhere. |
+| `theme` | Colour theme of the whole page: `navy`, `teal`, `forest` or `royal`. The pictures in `src/images` are not recoloured, so swap them too if you change this. |
 | `resultsSite` | Site that search results and deal links open on. |
 | `privacyUrl`, `termsUrl` | Where the Privacy Policy and Terms links go. |
-| `airline` | The airline this page is about: its name, short name, website and loyalty program. |
+| `airline` | The airline this page is about: its name, short name, website and loyalty program. `routesText` and `areaText` are the words used for where it flies, for example "on routes between the U.S. and Japan". |
 | `popularAirports` | Airport codes suggested first in the search boxes. |
 | `destinations` | The four destination tiles: airport `code`, `city`, a line of `text` and a picture from `src/images`. |
 | `hideFromSearchEngines` | `true` keeps the page out of Google and Bing search results (ads still work). Set to `false` once the page is on your real domain, if you want it indexed. |
