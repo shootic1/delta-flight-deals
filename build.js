@@ -70,7 +70,7 @@ if (!isHex(accent) || !isHex(accentOnLight)) fail('"accentColor" and "accentOnLi
 const inkFor = (hex) => (isLight(hex) ? paint('color: #0A1730').replace('color: ', '') : '#FFFFFF');
 
 const props = {
-  brand: cfg.brand, legal: cfg.legalName, phone: cfg.phone, hours: cfg.callHours || '', accent: accent, accentInk: inkFor(accent), accentL: accentOnLight, accentLInk: inkFor(accentOnLight),
+  brand: cfg.brand, legal: cfg.legalName, phone: cfg.phone, hours: cfg.callHours || '', accent: accent, accentInk: inkFor(accent), accentText: isLight(accent) ? accent : paint('color: #C9D4EA').replace('color: ', ''), accentL: accentOnLight, accentLInk: inkFor(accentOnLight),
   supportEmail: cfg.supportEmail || '', resultsSite: cfg.resultsSite, privacyUrl: cfg.privacyUrl || '', termsUrl: cfg.termsUrl || '',
   airline: airline, popularAirports: cfg.popularAirports || [], destinations: destinations,
   deals: { found: deals.found, depart: deals.depart, 'return': deals['return'], fares: fares }

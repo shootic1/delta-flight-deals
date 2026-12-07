@@ -311,7 +311,7 @@ class Component extends DCLogic {
     const dd = this.dealData(), dealsLive = !!dd.found && !!dd.depart && !!dd.ret && dd.depart >= this.today();
     const longDay = (k) => this.parts(k).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     const air = this.props.airline || {};
-    const phone = this.phone(), telHref = this.tel(), accent = this.props.accent ?? '#FFB020', accentL = this.props.accentL || accent, accentLInk = this.props.accentLInk || '#0A1730', brand = this.brand(), site = this.resultsOrigin();
+    const phone = this.phone(), telHref = this.tel(), accent = this.props.accent ?? '#FFB020', accentL = this.props.accentL || accent, accentLInk = this.props.accentLInk || '#0A1730', accentInk = this.props.accentInk || '#0A1730', accentText = this.props.accentText || accent, brand = this.brand(), site = this.resultsOrigin();
     const allDeals = (dealsLive ? dd.list : []).map((r) => {
       const name = this.ap(r[0]).city + ' to ' + this.ap(r[1]).city;
       return {
@@ -336,7 +336,7 @@ class Component extends DCLogic {
     else if (s.from && s.to && datesDone) tripHint = 'Ready to search: ' + fa.city + ' to ' + ta.city + ', ' + (rt ? this.short(s.depart) + ' to ' + this.short(s.ret) : this.short(s.depart) + ', one way') + ', ' + total + (total === 1 ? ' traveler' : ' travelers') + '.';
 
     return {
-      accent: accent, accentL: accentL, accentLInk: accentLInk, brand: brand, brandHome: brand + ' home', legal: this.legal(), hours: this.hours(), hasHours: !!this.hours(),
+      accent: accent, accentL: accentL, accentLInk: accentLInk, accentInk: accentInk, accentText: accentText, brand: brand, brandHome: brand + ' home', legal: this.legal(), hours: this.hours(), hasHours: !!this.hours(),
       email: String(this.props.supportEmail || ''), mailHref: 'mailto:' + String(this.props.supportEmail || ''), hasEmail: !!String(this.props.supportEmail || '').trim(),
       privacyUrl: this.props.privacyUrl || site + '/privacy-policy', termsUrl: this.props.termsUrl || site + '/terms-and-conditions',
       airline: air.name || '', airlineShort: air.shortName || air.name || '', airlineSite: air.website || '', loyalty: air.loyaltyProgram || 'frequent flyer', airlineLegal: air.legalName || air.name || '',

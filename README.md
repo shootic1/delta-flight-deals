@@ -36,7 +36,7 @@ Edit `site.config.json`. You can do this on GitHub with the pencil button.
 | `supportEmail` | Email shown in the help and about sections. Leave as `""` to hide it. |
 | `accentColor` | Colour of the call buttons. |
 | `accentOnLightColor` | Optional. A different colour for the call and search buttons that sit on white or pale backgrounds. Leave it out to use `accentColor` everywhere. |
-| `theme` | Colour theme of the whole page: `navy`, `teal`, `forest` or `royal`. The pictures in `src/images` are not recoloured, so swap them too if you change this. |
+| `theme` | Colour theme of the whole page: `navy`, `teal`, `forest`, `royal`, `midnight`, `ink`, `delta-ref` or `jal-ref`. The pictures in `src/images` are not recoloured, so swap them too if you change this. |
 | `resultsSite` | Site that search results and deal links open on. |
 | `privacyUrl`, `termsUrl` | Where the Privacy Policy and Terms links go. |
 | `airline` | The airline this page is about: its name, short name, website and loyalty program. `routesText` and `areaText` are the words used for where it flies, for example "on routes between the U.S. and Japan". |
