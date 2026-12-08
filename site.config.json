@@ -11,6 +11,7 @@
   "privacyUrl": "https://www.cheapticketsdeal.com/privacy-policy",
   "termsUrl": "https://www.cheapticketsdeal.com/terms-and-conditions",
   "hideFromSearchEngines": true,
+  "callToBookOnPhonesAndTablets": true,
   "airline": {
     "name": "Delta Air Lines",
     "shortName": "Delta",

@@ -7,7 +7,7 @@ class Component extends DCLogic {
     return {
       trip: 'RT', from: null, to: null, fromQ: '', toQ: '', open: null, step: 'depart',
       depart: k(d), ret: k(r), vy: d.getFullYear(), vm: d.getMonth(),
-      adults: 1, children: 0, infants: 0, cabin: 'economy', err: {}, loading: false, resultUrl: null, spin: 0, recent: [], dealFrom: ''
+      adults: 1, children: 0, infants: 0, cabin: 'economy', err: {}, loading: false, resultUrl: null, spin: 0, recent: [], dealFrom: '', callMsg: false
     };
   })();
 
@@ -158,6 +158,30 @@ class Component extends DCLogic {
     } catch (x) { return ''; }
   }
 
+  // Phones and tablets: the page marks itself "call-only" before it shows (the check is written into the page by build.js,
+  // setting "callToBookOnPhonesAndTablets"). There, Search shows a "Call to get this deal" message instead of opening the results site.
+  callOnly() { try { return typeof document !== 'undefined' && document.documentElement.classList.contains('call-only'); } catch (x) { return false; } }
+  showCallMsg() {
+    this.setState({ loading: false, open: null, err: {}, resultUrl: null, callMsg: true });
+    try { document.documentElement.classList.add('msg-open'); } catch (x) {}
+    this.focusLater('call-msg-btn');
+  }
+  closeCallMsg() {
+    this.setState({ callMsg: false });
+    try { document.documentElement.classList.remove('msg-open'); } catch (x) {}
+    this.focusLater('ff-search');
+  }
+  // Escape closes the message. Tab stays inside it while it is open.
+  msgKey(e) {
+    if (!e) return;
+    if (e.key === 'Escape') { this.closeCallMsg(); return; }
+    if (e.key !== 'Tab') return;
+    const id = e.target && e.target.id, to = e.shiftKey && id === 'call-msg-x' ? 'call-msg-edit' : (!e.shiftKey && id === 'call-msg-edit' ? 'call-msg-x' : '');
+    if (!to) return;
+    if (e.preventDefault) e.preventDefault();
+    try { document.getElementById(to).focus(); } catch (x) {}
+  }
+
   validate() {
     const s = this.state, e = {};
     if (!s.from) e.from = s.fromQ.trim() ? 'Choose an airport from the list' : 'Add a departure airport';
@@ -274,6 +298,7 @@ class Component extends DCLogic {
       this.setState(n);
       return;
     }
+    if (this.callOnly()) { this.showCallMsg(); return; }
     const url = this.buildUrl();
     this.setState({ loading: true, open: null, err: {}, resultUrl: null });
     clearTimeout(this._t);
@@ -407,6 +432,10 @@ class Component extends DCLogic {
       hasErr: errs.length > 0,
       errSummary: errs.length === 1 ? e[errs[0]] + '.' : 'Check the highlighted fields, then search again.',
       hasResult: !!s.resultUrl, resultUrl: s.resultUrl || '',
+      callMsg: !!s.callMsg, closeMsg: () => this.closeCallMsg(), msgKey: (ev) => this.msgKey(ev), noop: () => {},
+      msgRoute: fa && ta ? fa.city + ' to ' + ta.city : '',
+      msgDates: !s.depart ? '' : (rt && s.ret ? this.short(s.depart) + ' to ' + this.short(s.ret) : this.short(s.depart) + ', one way'),
+      msgPax: bits.join(', ') + ', ' + cab[1],
 
       phone: phone, telHref: telHref, callAria: 'Call a travel expert at ' + phone,
       showNights: calOpen && rt && !!s.depart && s.step === 'return',

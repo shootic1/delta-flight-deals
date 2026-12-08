@@ -43,12 +43,19 @@ Edit `site.config.json`. You can do this on GitHub with the pencil button.
 | `popularAirports` | Airport codes suggested first in the search boxes. |
 | `destinations` | The four destination tiles: airport `code`, `city`, a line of `text` and a picture from `src/images`. |
 | `hideFromSearchEngines` | `true` keeps the page out of Google and Bing search results (ads still work). Set to `false` once the page is on your real domain, if you want it indexed. |
+| `callToBookOnPhonesAndTablets` | `true`: on phones and tablets, Search shows a "Call to get this deal" message with a call button instead of opening the results site, and the "View online" deal links are hidden. `false`: phones and tablets work the same as computers. |
 | `deals.found` | Date the fares were checked, as `YYYY-MM-DD`. Shown on the page. |
 | `deals.depart`, `deals.return` | Travel dates the fares are for. |
 | `deals.fares` | One line per deal: `from` and `to` airport codes and the round-trip `price` per person. |
 
 Update the fares often. The page shows the date they were found, and it hides the deals by itself once the departure date has passed.
 If a setting is wrong, the Vercel build stops and its log says what to fix. The old version stays live until then.
+
+## Phones and tablets
+
+With `callToBookOnPhonesAndTablets` set to `true`, people on a phone or tablet can still fill in the search form. When they press Search they see a "Call to get this deal" message with their trip and a call button. They are not sent to the results site. Computers are not affected, even in a narrow window.
+
+To see the phone version on your Mac, add `?preview=phone` to the end of the page address.
 
 ## Before you run ads
 

@@ -215,4 +215,36 @@ label.sw-lab{cursor:text}
 @media (max-width:1100px){.hdr-num{display:none}.hdr-call{width:44px;padding:0;justify-content:center}}
 @media (max-width:980px){.nav,.hdr-cta{display:none}.menu-btn{display:grid}.hdr-num{display:inline}.hdr-call{width:auto;padding:0 16px}.hero{padding:120px 0 116px}.hero-in{flex-direction:column;align-items:flex-start;gap:28px}.hero-copy{flex:none}.hero-art{flex:none;width:100%;max-width:440px}.deals,.dests{grid-template-columns:repeat(2,minmax(0,1fr))}.ways,.steps,.help-grid{grid-template-columns:minmax(0,1fr)}.help-grid{gap:32px}.sec{padding:64px 0}}
 @media (max-width:640px){.foot::after{content:"";display:block;height:74px}.mbar{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px;background:rgba(0,34,68,.96);border-top:1px solid rgba(255,255,255,.14)}.hdr-num{display:none}.hdr-call{width:44px;padding:0;justify-content:center}.nights{margin-left:0}.callband,.about{padding:26px 22px}.about-list{grid-template-columns:minmax(0,1fr)}.hero-call,.hero-alt{width:100%;justify-content:center}.wrap,.hdr{padding-left:16px;padding-right:16px}.mnav{left:16px;right:16px}.ac{width:100%}.cal{padding:14px}.cal-months{grid-template-columns:minmax(0,1fr)}.cal-m+.cal-m{display:none}.pax{left:0;right:0;width:auto}.deals,.dests{grid-template-columns:minmax(0,1fr)}.dest{height:300px}.tix{padding:20px}.tix-perf{margin:18px -20px}.tix-codes{font-size:32px}.faq-a{padding-right:8px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Phones and tablets: call to book ("callToBookOnPhonesAndTablets" in site.config.json).
+   The page marks itself "call-only" on a phone or tablet before it shows (see build.js). There, anything marked "on-web" is hidden,
+   anything marked "on-call" is shown, and Search opens the call message below instead of the results site. */
+html:not(.call-only) .on-call{display:none!important}
+html.call-only .on-web{display:none!important}
+html.call-only .deal-btns{grid-template-columns:minmax(0,1fr)}
+html.call-only .deal-call{min-height:48px;font-size:15px}
+html.call-only .ways{grid-template-columns:minmax(0,640px)}
+html.msg-open{overflow:hidden}
+.cmsg-bg{position:fixed;inset:0;z-index:60;display:flex;padding:12px 16px;overflow:auto;overscroll-behavior:contain;background:rgba(0,28,56,.62);animation:fade .18s ease-out}
+.cmsg{position:relative;width:min(440px,100%);margin:auto;padding:28px 24px 20px;border-radius:24px;background:#fff;color:#0E1824;text-align:center;box-shadow:0 30px 60px -20px rgba(0,21,43,.6);animation:pop .2s ease-out}
+.cmsg-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#5A6066;transition:background .15s,color .15s}
+.cmsg-x:hover{background:#F3F6F9;color:#0E1824}
+.cmsg-ico{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%}
+.cmsg-ico .i{width:26px;height:26px}
+.cmsg-h{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.cmsg-trip{margin:16px 0 0;padding:14px 16px;border-radius:16px;background:#F3F6F9}
+.cmsg-route{margin:0;font-size:17px;line-height:1.35;font-weight:700}
+.cmsg-meta{margin:3px 0 0;font-size:14px;color:#4B5157}
+.cmsg-p{margin:16px 0 18px;font-size:15.5px;line-height:1.5;color:#4B5157}
+.cmsg .call-big{justify-content:center;text-align:left}
+.cmsg-note{margin:12px 0 0;font-size:13px;line-height:1.5;color:#5A6066}
+.cmsg-edit{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;padding:0 14px;font-size:14.5px;font-weight:600;color:#1567B5}
+.cmsg-edit:hover{text-decoration:underline}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* shorter screens: a tighter message, so the call button shows without scrolling */
+@media (max-height:700px){.cmsg{padding:22px 20px 12px}.cmsg-ico{display:none}.cmsg-h{font-size:24px;padding:0 34px}.cmsg-trip{margin-top:12px;padding:10px 14px}.cmsg-route{font-size:16px}.cmsg-meta{font-size:13.5px}.cmsg-p{margin:12px 0 14px;font-size:14.5px}.cmsg .call-big{min-height:68px;padding:10px 16px}.cmsg-note{margin-top:10px;font-size:12.5px}.cmsg-edit{margin-top:2px}}
+.cmsg-cl,.cmsg-cn{white-space:nowrap}
+@media (max-width:380px){.cmsg{padding-left:18px;padding-right:18px}.cmsg .call-big{padding:10px 14px;gap:10px}.cmsg-cl{font-size:11.5px!important;letter-spacing:.06em!important}.cmsg-cn{font-size:24px!important}}
+@media (max-width:340px){.cmsg-h{font-size:20px}}
+/* a phone turned sideways: trip on the left, call button on the right */
+@media (max-height:480px) and (min-width:560px){.cmsg{width:min(720px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:center;padding:16px 20px;text-align:left}.cmsg-h{font-size:22px;padding:0}.cmsg-trip{margin-top:10px}.cmsg-p{margin:10px 0 0;font-size:13.5px}.cmsg-b{padding-top:30px;text-align:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cmsg-bg,.cmsg{animation:none}}

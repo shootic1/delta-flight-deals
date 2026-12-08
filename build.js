@@ -33,6 +33,7 @@ const airline = cfg.airline || {};
 if (!String(cfg.legalName || '').trim()) fail('"legalName" is empty in site.config.json. The page needs to say who operates it.');
 if (!String(airline.name || '').trim() || !String(airline.website || '').trim()) fail('"airline" needs a "name" and a "website", for example "Delta Air Lines" and "delta.com".');
 const destinations = Array.isArray(cfg.destinations) ? cfg.destinations : [];
+if ('callToBookOnPhonesAndTablets' in cfg && typeof cfg.callToBookOnPhonesAndTablets !== 'boolean') fail('"callToBookOnPhonesAndTablets" must be true or false, without quotes.');
 destinations.forEach((d) => {
   if (!d.image || !fs.existsSync(path.join(SRC, 'images', d.image))) fail('Destination ' + d.city + ' points to a picture that is not in src/images: ' + d.image);
 });
@@ -98,6 +99,15 @@ destinations.forEach((d) => { if (!page.ap(d.code)) fail('Destination ' + d.city
 const tree = box.SiteRuntime.parse(template);
 const bodyHtml = box.SiteRuntime.toHTML(box.SiteRuntime.render(tree, page.renderVals(), []));
 
+// ---- phones and tablets: call to book ----------------------------------------------------------
+// A small check that runs before the page shows. On a phone or tablet it marks the page "call-only". The form still works there,
+// but Search shows a "Call to get this deal" message instead of opening the results site, and the "View online" links are hidden.
+// A computer is never marked, however narrow its window. To see the phone version on a computer, add ?preview=phone to the address.
+const callToBook = cfg.callToBookOnPhonesAndTablets !== false;
+const deviceCheck = !callToBook ? '' : '<script>(function(){try{var n=navigator,u=n.userAgent||"",q=function(s){return !!(window.matchMedia&&window.matchMedia(s).matches)};'
+  + 'if(q("(hover: none) and (pointer: coarse)")||/Android|iPhone|iPad|iPod|Mobi|Silk|Kindle|Opera Mini|IEMobile/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>0)||/[?&]preview=phone(&|$)/.test(location.search))'
+  + 'document.documentElement.className+=" call-only"}catch(e){}})();</script>';
+
 // ---- write the files ---------------------------------------------------------------------------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const title = airline.name + ' Flight Deals | ' + cfg.brand;
@@ -115,6 +125,7 @@ const html = [
   cfg.hideFromSearchEngines ? '<meta name="robots" content="noindex, follow">' : '',
   '<meta name="theme-color" content="' + paint('#071226') + '">',
   '<meta name="format-detection" content="telephone=yes">',
+  deviceCheck,
   '<link rel="icon" href="' + icon + '">',
   '<link rel="preconnect" href="https://fonts.googleapis.com">',
   '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
@@ -149,4 +160,4 @@ fs.readdirSync(path.join(SRC, 'images')).forEach((f) => fs.copyFileSync(path.joi
 
 const kb = (f) => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB';
 console.log('Built dist/  index.html ' + kb('index.html') + ', app.js ' + kb('app.js') + ', styles.css ' + kb('styles.css'));
-console.log('Airline: ' + airline.name + ' | Theme: ' + themeName + ' | Brand: ' + cfg.brand + ' | Phone: ' + cfg.phone + ' | Deals shown: ' + page.renderVals().deals.length + (cfg.hideFromSearchEngines ? ' | Hidden from search engines' : ''));
+console.log('Airline: ' + airline.name + ' | Theme: ' + themeName + ' | Brand: ' + cfg.brand + ' | Phone: ' + cfg.phone + ' | Deals shown: ' + page.renderVals().deals.length + (callToBook ? ' | Phones and tablets: call to book' : '') + (cfg.hideFromSearchEngines ? ' | Hidden from search engines' : ''));
