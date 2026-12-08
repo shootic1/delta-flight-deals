@@ -1,10 +1,15 @@
 /* Page logic: search form, calendar, travelers, deals and call links. Settings live in site.config.json. */
 class Component extends DCLogic {
-  state = {
-    trip: 'RT', from: null, to: null, fromQ: '', toQ: '', open: null, step: 'depart',
-    depart: null, ret: null, vy: new Date().getFullYear(), vm: new Date().getMonth(),
-    adults: 1, children: 0, infants: 0, err: {}, loading: false, resultUrl: null, spin: 0, recent: [], dealFrom: ''
-  };
+  // The form opens with dates already filled in: leaving in two weeks, back ten nights later.
+  state = (() => {
+    const t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 14), r = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 10);
+    const k = (x) => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    return {
+      trip: 'RT', from: null, to: null, fromQ: '', toQ: '', open: null, step: 'depart',
+      depart: k(d), ret: k(r), vy: d.getFullYear(), vm: d.getMonth(),
+      adults: 1, children: 0, infants: 0, cabin: 'economy', err: {}, loading: false, resultUrl: null, spin: 0, recent: [], dealFrom: ''
+    };
+  })();
 
   // Results site. The URL pattern in buildUrl() is the one the live site's own search form produces.
   resultsOrigin() { return String(this.props.resultsSite || '').replace(/\/+$/, ''); }
@@ -74,7 +79,8 @@ class Component extends DCLogic {
     return this._ap;
   }
   ap(code) { return this.airports().find((a) => a.code === code) || null; }
-  label(code) { const a = this.ap(code); return a ? a.city : ''; }
+  // Code first, so the airport code stays visible when a long city name is cut short in a narrow box.
+  label(code) { const a = this.ap(code); return a ? a.code + ' \u00B7 ' + a.city : ''; }
 
   pad(n) { return String(n).padStart(2, '0'); }
   iso(y, m, d) { return y + '-' + this.pad(m + 1) + '-' + this.pad(d); }
@@ -82,6 +88,10 @@ class Component extends DCLogic {
   today() { const t = new Date(); return this.iso(t.getFullYear(), t.getMonth(), t.getDate()); }
   maxDate() { const t = new Date(); t.setDate(t.getDate() + 330); return this.iso(t.getFullYear(), t.getMonth(), t.getDate()); }
   short(k) { return this.parts(k).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+  dmy(k, year) { const d = this.parts(k); return d.getDate() + ' ' + d.toLocaleDateString('en-US', { month: 'short' }) + (year ? ' ' + d.getFullYear() : ''); }
+  // Cabin values are the ones the results site reads from "?cabin=". Economy needs no value.
+  cabinList() { return [['economy', 'Economy', 'Economy'], ['premiumeconomy', 'Premium Economy', 'Premium'], ['business', 'Business', 'Business'], ['first', 'First', 'First']]; }
+  cabinInfo() { return this.cabinList().find((c) => c[0] === this.state.cabin) || this.cabinList()[0]; }
 
   componentDidMount() {
     try {
@@ -135,7 +145,8 @@ class Component extends DCLogic {
       if (s.children > 0 || s.infants > 0) path += s.children + 'c';
       if (s.infants > 0) path += s.infants + 'i';
     }
-    return this.resultsOrigin() + path + this.tracking();
+    const track = this.tracking(), cabin = s.cabin && s.cabin !== 'economy' ? 'cabin=' + s.cabin : '';
+    return this.resultsOrigin() + path + (cabin ? '?' + cabin + (track ? '&' + track.slice(1) : '') : track);
   }
   // Carries ad click IDs and UTM tags from the landing URL through to the results page.
   tracking() {
@@ -254,7 +265,15 @@ class Component extends DCLogic {
       if (m.length) { this.pick(s.open, m[0].code); return; }
     }
     const e = this.validate();
-    if (Object.keys(e).length) { this.setState({ err: e, open: null, resultUrl: null }); return; }
+    if (Object.keys(e).length) {
+      const n = { err: e, open: null, resultUrl: null };
+      if (e.from) { n.open = 'from'; this.focusLater('ff-from'); }
+      else if (e.to) { n.open = 'to'; this.focusLater('ff-to'); }
+      else if (e.depart) { n.open = 'dates'; n.step = 'depart'; Object.assign(n, this.calView(s.depart)); }
+      else if (e.ret) { n.open = 'dates'; n.step = 'return'; Object.assign(n, this.calView(s.ret || s.depart)); }
+      this.setState(n);
+      return;
+    }
     const url = this.buildUrl();
     this.setState({ loading: true, open: null, err: {}, resultUrl: null });
     clearTimeout(this._t);
@@ -303,7 +322,8 @@ class Component extends DCLogic {
     if (s.children) bits.push(s.children + (s.children === 1 ? ' child' : ' children'));
     if (s.infants) bits.push(s.infants + (s.infants === 1 ? ' infant' : ' infants'));
     const errs = ['from', 'to', 'depart', 'ret'].filter((k) => e[k]);
-    const field = (base, open, bad) => 'field ' + base + (open ? ' is-open' : '') + (bad ? ' has-err' : '');
+    const field = (base, open, bad) => 'sw-fd ' + base + (open ? ' is-open' : '') + (bad ? ' has-err' : '');
+    const cab = this.cabinInfo(), weekday = (k) => this.parts(k).toLocaleDateString('en-US', { weekday: 'long' });
     const calOpen = s.open === 'dates';
     let calSummary = 'No dates selected yet';
     if (s.depart && rt && s.ret) calSummary = this.short(s.depart) + ' to ' + this.short(s.ret);
@@ -329,11 +349,7 @@ class Component extends DCLogic {
     const age = Math.max(0, Math.round((this.parts(this.today()) - this.parts(dd.found)) / 86400000));
     const foundLabel = this.parts(dd.found).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     const datesDone = !!s.depart && (!rt || !!s.ret);
-    let tripHint = 'Start with your departure airport.';
-    if (s.from && !s.to) tripHint = "Next, add where you're flying to.";
-    else if (s.from && s.to && !s.depart) tripHint = 'Next, choose your departure date.';
-    else if (s.from && s.to && !datesDone) tripHint = 'Next, choose your return date.';
-    else if (s.from && s.to && datesDone) tripHint = 'Ready to search: ' + fa.city + ' to ' + ta.city + ', ' + (rt ? this.short(s.depart) + ' to ' + this.short(s.ret) : this.short(s.depart) + ', one way') + ', ' + total + (total === 1 ? ' traveler' : ' travelers') + '.';
+    const ready = !!s.from && !!s.to && s.from !== s.to && datesDone;
 
     return {
       accent: accent, accentL: accentL, accentLInk: accentLInk, accentInk: accentInk, accentText: accentText, brand: brand, brandHome: brand + ' home', legal: this.legal(), hours: this.hours(), hasHours: !!this.hours(),
@@ -345,37 +361,41 @@ class Component extends DCLogic {
       openMenu: s.open === 'menu', toggleMenu: () => this.setState({ open: s.open === 'menu' ? null : 'menu' }),
       closeAll: () => this.setState({ open: null }),
       anyOpen: s.open === 'from' || s.open === 'to' || s.open === 'dates' || s.open === 'pax',
-      isRT: rt, isOW: !rt, rtCls: 'seg' + (rt ? ' on' : ''), owCls: 'seg' + (rt ? '' : ' on'),
+      isRT: rt, isOW: !rt, rtCls: rt ? 'on' : '', owCls: rt ? '' : 'on',
       setRT: () => this.setTrip('RT'), setOW: () => this.setTrip('OW'),
 
-      odCls: 'od' + (s.spin ? (s.spin % 2 ? ' s1' : ' s2') : ''),
-      swapCls: 'swap' + (s.spin % 2 ? ' spun' : ''), swap: () => this.swap(),
+      fieldsCls: 'sw-fields' + (s.spin ? (s.spin % 2 ? ' s1' : ' s2') : ''),
+      swapCls: 'sw-swap' + (s.spin % 2 ? ' spun' : ''), swap: () => this.swap(),
       fromCls: field('f-from', s.open === 'from', e.from), toCls: field('f-to', s.open === 'to', e.to),
       fromText: s.fromQ, toText: s.toQ, hasFrom: !!fa, hasTo: !!ta, fromCode: s.from || '', toCode: s.to || '',
-      fromSub: e.from || (fa ? fa.name : 'Search by city, airport or code'), fromSubCls: 'sub' + (e.from ? ' err' : ''),
-      toSub: e.to || (ta ? ta.name : 'Search by city, airport or code'), toSubCls: 'sub' + (e.to ? ' err' : ''),
+      fromSub: e.from || (fa ? fa.name : 'Search by city, airport or code'), toSub: e.to || (ta ? ta.name : 'Search by city, airport or code'),
+      fromPh: s.open === 'from' ? 'City or airport code' : 'Select airport', toPh: s.open === 'to' ? 'City or airport code' : 'Select airport',
+      fromErr: e.from || '', hasFromErr: !!e.from, toErr: e.to || '', hasToErr: !!e.to,
       openFrom: s.open === 'from', openTo: s.open === 'to',
       fromTitle: fi.title, fromItems: fi.list, fromNone: fi.none, toTitle: ti.title, toItems: ti.list, toNone: ti.none,
       onFromInput: (ev) => this.onQ('from', ev), onToInput: (ev) => this.onQ('to', ev),
       focusFrom: (ev) => this.onFocus('from', ev), focusTo: (ev) => this.onFocus('to', ev), onKey: (ev) => this.onKey(ev),
 
       openDates: calOpen,
-      departCls: field('', calOpen && s.step === 'depart', e.depart), returnCls: field('', calOpen && rt && s.step === 'return', e.ret),
-      departLabel: s.depart ? this.short(s.depart) : 'Add date', departValCls: 'val' + (s.depart ? '' : ' ph'),
-      departSub: e.depart || (s.depart ? String(this.parts(s.depart).getFullYear()) : 'Choose a day'), departSubCls: 'sub' + (e.depart ? ' err' : ''),
-      returnLabel: !rt ? 'One way' : (s.ret ? this.short(s.ret) : 'Add date'), returnValCls: 'val' + (rt && s.ret ? '' : ' ph'),
-      returnSub: e.ret || (!rt ? 'Select to add a return' : (s.ret ? String(this.parts(s.ret).getFullYear()) : 'Choose a day')), returnSubCls: 'sub' + (e.ret ? ' err' : ''),
+      departCls: field('f-dep', calOpen && s.step === 'depart', e.depart), returnCls: field('f-ret', calOpen && rt && s.step === 'return', e.ret),
+      departLong: s.depart ? this.dmy(s.depart, true) : 'Add date', departShort: s.depart ? this.dmy(s.depart, false) : 'Add date', departValCls: 'sw-val' + (s.depart ? '' : ' ph'),
+      departAria: 'Depart, ' + (s.depart ? this.dmy(s.depart, true) + ', ' + weekday(s.depart) : 'add a date'),
+      returnLong: !rt ? 'One way' : (s.ret ? this.dmy(s.ret, true) : 'Add date'), returnShort: !rt ? 'One way' : (s.ret ? this.dmy(s.ret, false) : 'Add date'), returnValCls: 'sw-val' + (rt && s.ret ? '' : ' ph'),
+      returnAria: 'Return, ' + (!rt ? 'one way, select to add a return date' : (s.ret ? this.dmy(s.ret, true) + ', ' + weekday(s.ret) : 'add a date')),
       openDepart: () => this.openCal('depart'), openReturn: () => this.openCal('return'),
-      calHint: !rt ? 'Select your departure date' : (s.step === 'return' ? 'Select your return date' : 'Select your departure date'),
+      calHint: (calOpen && (e.depart || e.ret)) || (!rt ? 'Select your departure date' : (s.step === 'return' ? 'Select your return date' : 'Select your departure date')),
       calSummary: calSummary,
       months: calOpen ? [this.month(s.vy, s.vm), this.month(next.getFullYear(), next.getMonth())] : [],
       prevOff: s.vy === now.getFullYear() && s.vm === now.getMonth(),
       nextOff: next.getFullYear() > maxD.getFullYear() || (next.getFullYear() === maxD.getFullYear() && next.getMonth() >= maxD.getMonth()),
       prevMonth: () => this.moveMonth(-1), nextMonth: () => this.moveMonth(1),
 
-      paxCls: 'paxw' + (s.open === 'pax' ? ' is-open' : ''), openPax: s.open === 'pax',
+      paxCls: 'sw-paxw' + (s.open === 'pax' ? ' is-open' : ''), paxFdCls: field('f-pax', s.open === 'pax', false), openPax: s.open === 'pax',
       togglePax: () => this.setState({ open: s.open === 'pax' ? null : 'pax' }),
-      paxLabel: total + (total === 1 ? ' traveler' : ' travelers'), paxSub: bits.join(', '),
+      paxLabel: cab[0] === 'economy' ? total + (total === 1 ? ' Traveler' : ' Travelers') : total + ' \u00B7 ' + cab[2],
+      paxLabelM: (total === 1 ? '1 adult' : total + ' travelers') + ' \u00B7 ' + cab[1], paxLabM: 'Travelers & Cabin',
+      paxAria: 'Travelers and cabin, ' + bits.join(', ') + ', ' + cab[1],
+      cabins: this.cabinList().map((c) => ({ label: c[1], on: c[0] === cab[0], cls: 'chip' + (c[0] === cab[0] ? ' on' : ''), pick: () => this.setState({ cabin: c[0], resultUrl: null }) })),
       adults: s.adults, children: s.children, infants: s.infants,
       decAOff: s.adults <= 1, incAOff: s.adults >= 9 || s.adults + s.children >= 9,
       decCOff: s.children <= 0, incCOff: s.children >= 8 || s.adults + s.children >= 9,
@@ -383,13 +403,12 @@ class Component extends DCLogic {
       decA: () => this.pax('a', -1), incA: () => this.pax('a', 1), decC: () => this.pax('c', -1), incC: () => this.pax('c', 1),
       decI: () => this.pax('i', -1), incI: () => this.pax('i', 1),
 
-      submit: () => this.submit(), loading: s.loading, idle: !s.loading,
-      hasErr: errs.length > 0, noErr: errs.length === 0,
+      submit: () => this.submit(), loading: s.loading, idle: !s.loading, searchCls: 'sw-search' + (ready || s.loading ? '' : ' wait'),
+      hasErr: errs.length > 0,
       errSummary: errs.length === 1 ? e[errs[0]] + '.' : 'Check the highlighted fields, then search again.',
       hasResult: !!s.resultUrl, resultUrl: s.resultUrl || '',
 
       phone: phone, telHref: telHref, callAria: 'Call a travel expert at ' + phone,
-      steps: [!!s.from, !!s.to, datesDone].map((ok) => ({ cls: 'dot' + (ok ? ' on' : '') })), tripHint: tripHint,
       showNights: calOpen && rt && !!s.depart && s.step === 'return',
       nights3: () => this.setNights(3), nights7: () => this.setNights(7), nights14: () => this.setNights(14),
       deals: deals, dealFilters: dealFilters, hasDeals: allDeals.length > 0, noDeals: allDeals.length === 0,
