@@ -11,11 +11,12 @@ a{color:#2459E6}a:hover{color:#1B45B8}
 .wrap{max-width:1228px;margin:0 auto;padding:0 24px}
 .i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* header */
-.hdr{position:sticky;top:12px;z-index:50;max-width:1228px;margin:12px auto 0;padding:0 24px}
+.hdr{position:sticky;top:8px;z-index:50;max-width:1228px;margin:0 auto;padding:0 24px}
 .hdr-in{display:flex;align-items:center;gap:6px;min-height:58px;padding:7px 7px 7px 18px;border-radius:999px;background:rgba(7,18,38,.74);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(3,10,26,.3)}
 .brand,.brand:hover{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;color:#fff;text-decoration:none}
 .nav{display:flex;gap:2px}
 .nav a,.mnav a{color:#DCE6FA;text-decoration:none;font-size:14px;font-weight:500;padding:12px 14px;border-radius:999px;transition:background .2s,color .2s}
+.nav a{white-space:nowrap}
 .nav a:hover,.mnav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .btn-blue,.btn-blue:hover{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#2459E6;color:#fff;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s}
 .btn-blue:hover{background:#1B45B8}
@@ -216,7 +217,7 @@ label.sw-lab{cursor:text}
 .faq-a{margin:0;max-width:680px;padding:0 48px 22px 4px;font-size:16px;line-height:1.65;color:#42516B}
 .foot a{color:#B7C3DA;text-decoration:none}.foot a:hover{color:#fff}
 @media (prefers-reduced-motion:reduce){.fp-plane{animation:none;offset-distance:50%}.pop{animation:none}}
-@media (max-width:1100px){.hdr-num{display:none}.hdr-call{width:44px;padding:0;justify-content:center}}
+@media (max-width:1100px){.nav,.hdr-cta{display:none}.menu-btn{display:grid}.hdr-num{display:inline}.hdr-call{width:auto;padding:0 16px;justify-content:center}}
 @media (max-width:980px){.nav,.hdr-cta{display:none}.menu-btn{display:grid}.hdr-num{display:inline}.hdr-call{width:auto;padding:0 16px}.hero{padding:120px 0 116px}.hero-in{flex-direction:column;align-items:flex-start;gap:28px}.hero-copy{flex:none}.hero-art{flex:none;width:100%;max-width:440px}.deals,.dests{grid-template-columns:repeat(2,minmax(0,1fr))}.ways,.steps,.help-grid{grid-template-columns:minmax(0,1fr)}.help-grid{gap:32px}.sec{padding:64px 0}}
 @media (max-width:640px){.foot::after{content:"";display:block;height:74px}.mbar{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px;background:rgba(7,18,38,.96);border-top:1px solid rgba(255,255,255,.14)}.hdr-num{display:none}.hdr-call{width:44px;padding:0;justify-content:center}.nights{margin-left:0}.callband,.about{padding:26px 22px}.about-list{grid-template-columns:minmax(0,1fr)}.hero-call,.hero-alt{width:100%;justify-content:center}.wrap,.hdr{padding-left:16px;padding-right:16px}.mnav{left:16px;right:16px}.ac{width:100%}.cal{padding:14px}.cal-months{grid-template-columns:minmax(0,1fr)}.cal-m+.cal-m{display:none}.pax{left:0;right:0;width:auto}.deals,.dests{grid-template-columns:minmax(0,1fr)}.dest{height:300px}.tix{padding:20px}.tix-perf{margin:18px -20px}.tix-codes{font-size:32px}.faq-a{padding-right:8px}}
 /* Phones and tablets: call to book ("callToBookOnPhonesAndTablets" in site.config.json).
