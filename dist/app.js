@@ -469,9 +469,10 @@ class Component extends DCLogic {
       this.setState(n);
       return;
     }
-    if (this.callOnly()) { this.showCallMsg(); return; }
+    const phoneOnly = this.callOnly();
+    this.trackEvent('flight_search', { origin: s.from, destination: s.to, trip_type: s.trip, cabin: s.cabin, travelers: s.adults + s.children + s.infants, booking_mode: phoneOnly ? 'phone' : 'online' });
+    if (phoneOnly) { this.showCallMsg(); return; }
     const url = this.buildUrl();
-    this.trackEvent('flight_search', { origin: s.from, destination: s.to, trip_type: s.trip, cabin: s.cabin, travelers: s.adults + s.children + s.infants });
     this.setState({ loading: true, open: null, err: {}, resultUrl: null });
     clearTimeout(this._t);
     this._t = setTimeout(() => {
