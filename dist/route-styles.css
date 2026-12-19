@@ -53,3 +53,41 @@ a{color:#2459E6}
 .route-footer a{color:#fff}
 @media(max-width:760px){.route-header{align-items:flex-start;flex-direction:column;gap:12px}.route-hero{grid-template-columns:1fr;padding:26px 22px}.route-main{padding:18px 16px 48px}.route-grid{grid-template-columns:1fr}.route-airports{grid-template-columns:1fr}.route-card,.route-about,.route-related{padding:22px}.route-copy h1{font-size:36px}.route-pair{align-items:flex-start;flex-direction:column;gap:4px}.route-pair span[aria-hidden=true]{display:none}}
 @media(max-width:430px){.route-disclosure{font-size:12px}.route-header nav{gap:8px 14px}.route-copy h1{font-size:31px}.route-fare{padding:20px}.route-price{font-size:40px}}
+
+.route-resource-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.route-resource-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid #D7E0EF;border-radius:10px;background:#F7F9FC;color:#174B83;font-size:13px;font-weight:650;text-decoration:none}
+.route-resource-links a:hover,.route-directory-card>a:hover{border-color:#2459E6;background:#EFF4FF;text-decoration:underline}
+.route-checklist{margin:12px 0 0;padding-left:20px}
+.route-checklist li{padding:4px 0;color:#42516B;font-size:14px}
+.route-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.route-tip-card{padding:24px;border:1px solid #DCE3F0;border-radius:20px;background:#fff}
+.route-tip-card h2{margin:0 0 8px;font:800 20px/1.25 Manrope,Inter,sans-serif;letter-spacing:-.02em}
+.route-tip-card p{margin:0;color:#42516B;font-size:14px;line-height:1.65}
+.route-faq{margin-top:20px}
+.route-faq h2{margin-bottom:10px}
+.route-faq-list details{border-top:1px solid #E3E8F1}
+.route-faq-list details:last-child{border-bottom:1px solid #E3E8F1}
+.route-faq-list summary{position:relative;padding:15px 38px 15px 0;color:#132644;font-weight:700;cursor:pointer;list-style:none}
+.route-faq-list summary::-webkit-details-marker{display:none}
+.route-faq-list summary::after{content:'+';position:absolute;right:4px;top:11px;color:#2459E6;font-size:23px;font-weight:500}
+.route-faq-list details[open] summary::after{content:'−'}
+.route-faq-list p{margin:0;padding:0 34px 16px 0;color:#42516B;font-size:14px}
+.route-directory-hero{padding:38px;border-radius:24px;background:linear-gradient(125deg,#071226,#123A70 68%,#2459E6);color:#fff}
+.route-directory-hero .route-kicker{color:#C6D8FF}
+.route-directory-hero h1{max-width:800px;margin:0;font:800 clamp(32px,4vw,48px)/1.08 Manrope,Inter,sans-serif;letter-spacing:-.035em}
+.route-directory-hero>p:not(.route-kicker){max-width:720px;margin:16px 0;color:#E0E9FA}
+.route-directory-hero .route-button{display:inline-flex;margin-top:8px;background:#C01933;color:#fff}
+.route-directory-list{margin-top:24px;padding:28px;border:1px solid #DCE3F0;border-radius:22px;background:#fff}
+.route-directory-list>h2{margin:0 0 18px;font:800 24px/1.2 Manrope,Inter,sans-serif}
+.route-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.route-directory-card{padding:20px;border:1px solid #E0E6F0;border-radius:16px;background:#F9FAFD}
+.route-directory-card h3{margin:0 0 8px;font:800 18px/1.3 Manrope,Inter,sans-serif}
+.route-directory-card h3 a{color:#102342;text-decoration:none}
+.route-directory-card h3 a:hover{text-decoration:underline}
+.route-directory-card p{margin:0 0 12px;color:#42516B;font-size:14px;line-height:1.6}
+.route-directory-card>a{display:inline-flex;min-height:40px;align-items:center;padding:8px 12px;border:1px solid #D7E0EF;border-radius:10px;background:#fff;color:#174B83;font-size:13px;font-weight:700;text-decoration:none}
+.route-directory-checklist{margin-top:20px}
+.route-directory-checklist p{color:#42516B}
+.route-directory-checklist a{font-weight:700}
+a:focus-visible,summary:focus-visible{outline:3px solid #2459E6;outline-offset:3px;border-radius:4px}
+@media(max-width:760px){.route-extra-grid,.route-directory-grid{grid-template-columns:1fr}.route-directory-hero{padding:26px 22px}.route-directory-list{padding:22px}.route-tip-card{padding:22px}}

@@ -1,0 +1,179 @@
+{
+  "atl-fll": {
+    "title": "Cheap flights from Atlanta to Fort Lauderdale (ATL–FLL)",
+    "h1": "Cheap flights from Atlanta (ATL) to Fort Lauderdale (FLL)",
+    "description": "Compare flight options from Atlanta (ATL) to Fort Lauderdale (FLL). Search one-way or round-trip dates and review itinerary details with an independent travel agency.",
+    "intro": "Compare available itineraries for Atlanta and Fort Lauderdale using your own travel dates. CheapTicketsDeal is an independent travel agency, not Delta Air Lines or its official website; check the airline shown for each result.",
+    "dateHeading": "Compare dates and trip types",
+    "dateText": "Choose one-way or round-trip travel, then compare nearby dates if your plans are flexible. This page does not identify a universally cheapest travel day; fares and seats depend on the itinerary and can change.",
+    "planningHeading": "Plan your arrival at Fort Lauderdale-Hollywood International Airport",
+    "planningText": "Use the official FLL passenger information page to check current flight information, ground transportation, rental cars, rideshare guidance, and passenger services. Recheck pickup instructions and airport updates for your travel date.",
+    "tips": [
+      {
+        "heading": "Compare the full itinerary",
+        "text": "Before choosing a result, compare the total shown for your dates, departure and arrival times, stops, operating airline, and the fare rules attached to that ticket."
+      },
+      {
+        "heading": "Plan your onward trip from FLL",
+        "text": "Check the airport's current transportation and passenger information before you travel, especially if you are connecting to a cruise or another ground-transfer plan."
+      }
+    ],
+    "resources": [
+      { "label": "Official FLL passenger information", "url": "https://www.broward.org/Airport/Passengers/Pages/default.aspx" },
+      { "label": "Official ATL flight results", "url": "https://www.atl.com/flight-results/" }
+    ],
+    "faqs": [
+      { "question": "Which airports does this route page cover?", "answer": "This page is for Hartsfield-Jackson Atlanta International Airport (ATL) to Fort Lauderdale-Hollywood International Airport (FLL). Confirm both airport codes on the itinerary you select." },
+      { "question": "Does the sample fare guarantee today's price?", "answer": "No. Any sample is tied to its displayed travel dates and found date. Check current availability for your own dates; the final price and ticket are confirmed during booking." },
+      { "question": "Where can I check FLL arrival and transportation information?", "answer": "Use the official FLL passenger information page linked here for current airport and ground-transportation guidance, then verify details for your travel date." }
+    ]
+  },
+  "atl-mco": {
+    "title": "Cheap flights from Atlanta to Orlando (ATL–MCO)",
+    "h1": "Cheap flights from Atlanta (ATL) to Orlando (MCO)",
+    "description": "Compare flight options from Atlanta (ATL) to Orlando (MCO). Search one-way or round-trip dates and check the itinerary and fare rules before booking.",
+    "intro": "Search the Atlanta-to-Orlando airport pair for the dates and trip type that fit your plans. Results and prices depend on the selected itinerary. CheapTicketsDeal is an independent travel agency, not Delta Air Lines or its official website.",
+    "dateHeading": "Search one-way or round-trip dates",
+    "dateText": "Select one-way or round-trip travel in the search form. If your schedule allows, compare nearby departure and return dates; this page does not promise a cheapest day, and availability can change.",
+    "planningHeading": "Check current information for MCO",
+    "planningText": "The official Orlando International Airport site links to terminal maps, parking availability, security information, rental-car details, and other traveler services. Use those live resources to plan your airport visit rather than relying on a fixed wait time or terminal assumption.",
+    "tips": [
+      {
+        "heading": "Check both airport codes",
+        "text": "This route is ATL to MCO. Confirm the departure and arrival airports, dates, and traveler count before comparing the final itinerary total."
+      },
+      {
+        "heading": "Review stops and fare conditions",
+        "text": "Compare the stops and times shown for each selected itinerary, then check its operating airline, baggage terms, and change or cancellation conditions."
+      }
+    ],
+    "resources": [
+      { "label": "Official MCO airport information", "url": "https://flymco.com/" },
+      { "label": "Official MCO terminal maps", "url": "https://www.flymco.com/terminal-maps/" },
+      { "label": "Official ATL flight results", "url": "https://www.atl.com/flight-results/" }
+    ],
+    "faqs": [
+      { "question": "Which Orlando airport is shown on this page?", "answer": "This route page uses Orlando International Airport (MCO). Check the airport code on the specific itinerary before booking." },
+      { "question": "Can I compare one-way and round-trip ATL–MCO flights?", "answer": "Yes. Choose the trip type and dates in the search form to see options returned for that search. Availability and prices vary by itinerary." },
+      { "question": "Where can I find MCO terminal and parking information?", "answer": "Use the official MCO airport links on this page for current maps, parking, and traveler information; verify details again near your trip." }
+    ]
+  },
+  "dtw-atl": {
+    "title": "Cheap flights from Detroit to Atlanta (DTW–ATL)",
+    "h1": "Cheap flights from Detroit (DTW) to Atlanta (ATL)",
+    "description": "Compare flight options from Detroit (DTW) to Atlanta (ATL). Search your dates and review the selected airline, itinerary, and fare rules.",
+    "intro": "Use the route search to compare Detroit Metropolitan (DTW) to Hartsfield-Jackson Atlanta (ATL) options for your chosen dates. CheapTicketsDeal is an independent travel agency; the airline and conditions are those shown on the selected result.",
+    "dateHeading": "Choose dates that fit your trip",
+    "dateText": "Search one-way or round-trip travel and compare nearby dates if you can be flexible. The available fare and itinerary depend on your search; no specific cheapest day or schedule is promised here.",
+    "planningHeading": "Plan your arrival at ATL",
+    "planningText": "ATL's official site provides current flight information, ground-transportation guidance, maps, terminal wayfinding, parking, and directions. Check those resources and your airline's itinerary for current terminal and pickup details.",
+    "tips": [
+      {
+        "heading": "Compare the selected ticket, not just a headline fare",
+        "text": "Review the complete itinerary, travel times, stops, operating airline, fare family, baggage terms, and change or cancellation rules before payment."
+      },
+      {
+        "heading": "Use current ATL arrival resources",
+        "text": "After booking, check ATL's official flight and ground-transportation information for current airport guidance. Terminal and ground-transfer details can depend on the itinerary and may change."
+      }
+    ],
+    "resources": [
+      { "label": "Official ATL ground transportation", "url": "https://www.atl.com/ground-transportation/" },
+      { "label": "Official ATL maps and directions", "url": "https://www.atl.com/maps/" },
+      { "label": "Official DTW airport information", "url": "https://www.metroairport.com/" }
+    ],
+    "faqs": [
+      { "question": "Which airports does DTW–ATL use?", "answer": "The route is Detroit Metropolitan Wayne County Airport (DTW) to Hartsfield-Jackson Atlanta International Airport (ATL). Confirm the codes on the itinerary you select." },
+      { "question": "Is every DTW–ATL result operated by Delta or nonstop?", "answer": "Do not assume so. Check the airline, operating carrier, and stops shown for the specific itinerary and travel dates." },
+      { "question": "Where can I check ATL ground transportation?", "answer": "Use ATL's official ground-transportation and map links on this page for current airport guidance, and verify your itinerary for terminal-specific details." }
+    ]
+  },
+  "atl-lga": {
+    "title": "Cheap round-trip flights from Atlanta to LaGuardia (ATL–LGA)",
+    "h1": "Cheap flights from Atlanta (ATL) to New York LaGuardia (LGA)",
+    "description": "Compare Atlanta (ATL) to New York LaGuardia (LGA) flights. Search one-way or round-trip dates and check the airport, itinerary, and fare conditions.",
+    "intro": "This route page is specifically for Atlanta (ATL) and LaGuardia (LGA). Search your own dates and compare the itinerary and total shown. CheapTicketsDeal is an independent travel agency, not an airline's official website.",
+    "dateHeading": "Compare one-way and round-trip options",
+    "dateText": "Choose your trip type and dates in the search form. Flexible travelers can compare nearby dates, but this page does not claim that a particular day is always cheapest.",
+    "planningHeading": "Know which New York airport you are booking",
+    "planningText": "This route is for LaGuardia (LGA). Searches for New York can also return other airports, including JFK or EWR; compare the airport and total trip plan rather than assuming they are interchangeable. Use LGA's official flight and terminal resources for current guidance.",
+    "tips": [
+      {
+        "heading": "Compare airports as well as fares",
+        "text": "If you are open to other New York-area airports, compare the airport code, arrival plan, and total itinerary for each option. This page itself covers LGA only."
+      },
+      {
+        "heading": "Verify the arrival details after booking",
+        "text": "Check the airline itinerary and LGA's official arrivals, connections, and terminal information for updates relevant to your flight."
+      }
+    ],
+    "resources": [
+      { "label": "Official LaGuardia flight information", "url": "https://www.laguardiaairport.com/flights" },
+      { "label": "Official ATL flight results", "url": "https://www.atl.com/flight-results/" }
+    ],
+    "faqs": [
+      { "question": "Does this page cover JFK or Newark (EWR)?", "answer": "No. This route page is for LaGuardia Airport (LGA). Check the airport code on every result; JFK and EWR are separate airports." },
+      { "question": "Can I search one-way flights from ATL to LGA?", "answer": "Yes. Select one-way or round-trip in the search form and enter your dates. Results depend on availability for those dates." },
+      { "question": "Where can I check LGA arrival information?", "answer": "Use the official LaGuardia flight link on this page for current flight and traveler information, and confirm terminal details with your booked itinerary." }
+    ]
+  },
+  "msp-atl": {
+    "title": "Cheap flights from Minneapolis to Atlanta (MSP–ATL)",
+    "h1": "Cheap flights from Minneapolis (MSP) to Atlanta (ATL)",
+    "description": "Compare flight options from Minneapolis (MSP) to Atlanta (ATL). Search flexible one-way or round-trip dates and review itinerary details.",
+    "intro": "Compare available Minneapolis–Atlanta itineraries for your own travel dates. Check the airline and conditions shown on each option. CheapTicketsDeal is an independent travel agency, not Delta Air Lines or its official website.",
+    "dateHeading": "Try flexible dates and trip types",
+    "dateText": "Search one-way or round-trip travel. If you have flexibility, compare nearby departure or return dates; fares and inventory vary and no day is guaranteed to be cheapest.",
+    "planningHeading": "Prepare for MSP departure and ATL arrival",
+    "planningText": "Use MSP's official terminal information and ATL's official maps to check current airport guidance. Verify the terminal, airline, and flight details on your booked itinerary because airport arrangements can depend on the carrier and can change.",
+    "tips": [
+      {
+        "heading": "Confirm your departure terminal",
+        "text": "Check the airline and terminal shown on your itinerary and confirm with MSP's current official terminal information before leaving for the airport."
+      },
+      {
+        "heading": "Use ATL's current map and wayfinding tools",
+        "text": "ATL's official map resources can help with terminals, concourses, directions, and parking. Recheck airport information for your travel date."
+      }
+    ],
+    "resources": [
+      { "label": "Official MSP terminal information", "url": "https://www.mspairport.com/airport/terminal-information" },
+      { "label": "Official ATL maps and directions", "url": "https://www.atl.com/maps/" },
+      { "label": "Official ATL ground transportation", "url": "https://www.atl.com/ground-transportation/" }
+    ],
+    "faqs": [
+      { "question": "Which airports does MSP–ATL cover?", "answer": "The route is Minneapolis–Saint Paul International Airport (MSP) to Hartsfield-Jackson Atlanta International Airport (ATL). Confirm the airport codes on your itinerary." },
+      { "question": "Can I compare nearby MSP–ATL dates?", "answer": "Yes. Search different dates and trip types in the form to compare returned options. Fares and availability change, and this page does not promise a cheapest day." },
+      { "question": "Where can I verify terminal information?", "answer": "Use the official MSP terminal and ATL map links on this page, then confirm the airline and terminal on your booked itinerary." }
+    ]
+  },
+  "sea-slc": {
+    "title": "Cheap flights from Seattle to Salt Lake City (SEA–SLC)",
+    "h1": "Cheap flights from Seattle (SEA) to Salt Lake City (SLC)",
+    "description": "Compare flight options from Seattle (SEA) to Salt Lake City (SLC). Search one-way or round-trip dates and check current airport guidance.",
+    "intro": "Search Seattle–Salt Lake City options for your dates and compare the itinerary and fare conditions returned. CheapTicketsDeal is an independent travel agency; check the airline shown for each result before booking.",
+    "dateHeading": "Search dates that fit your plans",
+    "dateText": "Choose one-way or round-trip travel and compare nearby dates if your plans allow. Prices and seats depend on current availability; no cheapest day or specific schedule is promised on this page.",
+    "planningHeading": "Prepare for SEA and SLC",
+    "planningText": "Use the Port of Seattle's SEA airport resources for current flight status, maps, ground transportation, and traveler updates. Use the official SLC airport site for current maps, flights, parking, and ground-transportation information.",
+    "tips": [
+      {
+        "heading": "Check live SEA information before departure",
+        "text": "Airport status, checkpoint guidance, and transportation details can change. Follow the official SEA resources for current information rather than relying on a fixed wait-time statement."
+      },
+      {
+        "heading": "Plan your onward trip from SLC",
+        "text": "Review SLC's official maps and transportation links for current arrival planning, and verify your airline and terminal information on the itinerary."
+      }
+    ],
+    "resources": [
+      { "label": "Official SEA airport information", "url": "https://www.portseattle.org/sea" },
+      { "label": "Official Salt Lake City International Airport", "url": "https://slcairport.com/" }
+    ],
+    "faqs": [
+      { "question": "Which airports does SEA–SLC use?", "answer": "This route is Seattle–Tacoma International Airport (SEA) to Salt Lake City International Airport (SLC). Check both codes on the selected itinerary." },
+      { "question": "Does this page promise a nonstop flight or a particular airline?", "answer": "No. Check the stops and operating airline listed for the specific itinerary and dates returned by your search." },
+      { "question": "Where can I check airport and ground-transportation updates?", "answer": "Use the official SEA and SLC airport links on this page for current flight, map, and transportation information." }
+    ]
+  }
+}

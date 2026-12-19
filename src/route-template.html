@@ -12,6 +12,7 @@
 <meta property="og:description" content="%%DESCRIPTION%%">
 <meta property="og:url" content="%%CANONICAL_URL%%">
 <meta property="og:image" content="%%SOCIAL_IMAGE%%">
+<meta property="og:image:alt" content="%%SOCIAL_IMAGE_ALT%%">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="%%TITLE%%">
@@ -28,26 +29,25 @@
 <div class="route-disclosure">%%BRAND%% is an independent travel agency. We are not %%AIRLINE%% or its official website. You can also book directly at <a href="https://www.delta.com/">delta.com</a>.</div>
 <header class="route-header">
   <a class="route-brand" href="/">%%BRAND%%</a>
-  <nav aria-label="Main navigation"><a href="/#search">Search flights</a><a href="/#deals">Flight deals</a><a href="%%TERMS_URL%%">Booking terms</a></nav>
+  <nav aria-label="Main navigation"><a href="/#search">Search flights</a><a href="/#deals">Flight deals</a><a href="%%DIRECTORY_URL%%">U.S. route guides</a><a href="%%TERMS_URL%%">Booking terms</a></nav>
 </header>
 <main class="route-main">
-  <nav class="route-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#deals">Flight deals</a><span aria-hidden="true">/</span><span>%%ROUTE_NAME%%</span></nav>
+  <nav class="route-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="%%DIRECTORY_URL%%">U.S. route guides</a><span aria-hidden="true">/</span><span>%%ROUTE_BREADCRUMB%%</span></nav>
   <section class="route-hero">
     <div class="route-copy">
-      <p class="route-kicker">Delta flight booking · United States</p>
-      <h1>Delta flights from %%ORIGIN_CITY%% (%%ORIGIN_CODE%%) to %%DEST_CITY%% (%%DEST_CODE%%)</h1>
-      <p class="route-lead">Compare flight options for %%ROUTE_NAME%%. Search online or call CheapTicketsDeal, an independent travel agency. Check the airline shown on each result before you book.</p>
+      <p class="route-kicker">U.S. ROUTE FARE COMPARISON</p>
+      <h1>%%ROUTE_HEADING%%</h1>
+      <p class="route-lead">%%INTRO%%</p>
       <p class="route-pair"><span>From <strong>%%ORIGIN_CITY%%, %%ORIGIN_STATE%%</strong></span><span aria-hidden="true">→</span><span>To <strong>%%DEST_CITY%%, %%DEST_STATE%%</strong></span></p>
     </div>
-    <aside class="route-fare" aria-label="Sample fare and booking options">
-      <p class="route-eyebrow">ROUND-TRIP SAMPLE</p>
+    <aside class="route-fare" aria-label="Date-specific sample fare and booking options">
       %%PRICE_BLOCK%%
-      <a class="route-button" href="%%SEARCH_URL%%">Search this route</a>
+      <a class="route-button" href="%%SEARCH_URL%%">Search current dates</a>
       <a class="route-call" href="%%TEL_URL%%">Call %%PHONE%%</a>
-      <p class="route-small">Fares and seats can change. The final price is confirmed before payment, and a ticket is not guaranteed until it is issued.</p>
+      <p class="route-small">Fares and seats can change. Check the final itinerary and total before payment; a ticket is not guaranteed until it is issued.</p>
     </aside>
   </section>
-  <section class="route-grid">
+  <section class="route-grid route-main-grid">
     <article class="route-card">
       <p class="route-eyebrow">AIRPORTS</p>
       <h2>Airports for %%ROUTE_NAME%%</h2>
@@ -55,31 +55,56 @@
         <div><span>DEPARTURE</span><h3>%%ORIGIN_CODE%% · %%ORIGIN_CITY%%, %%ORIGIN_STATE%%</h3><p>%%ORIGIN_AIRPORT%%</p></div>
         <div><span>ARRIVAL</span><h3>%%DEST_CODE%% · %%DEST_CITY%%, %%DEST_STATE%%</h3><p>%%DEST_AIRPORT%%</p></div>
       </div>
-      <p>Confirm the airport and operating airline on your selected itinerary before payment.</p>
+      <p>Confirm both airport codes and the operating airline on your selected itinerary before payment.</p>
     </article>
     <article class="route-card">
-      <p class="route-eyebrow">HOW BOOKING WORKS</p>
-      <h2>Compare and book</h2>
-      <ol><li>Choose your travel dates and travelers.</li><li>Review the available flights and total price.</li><li>Check baggage and fare rules before paying.</li><li>Receive your e-ticket confirmation after it is issued.</li></ol>
-      <p>Taxes and agency fees are disclosed before payment. See the booking terms for cancellation and change conditions.</p>
-      <a href="%%TERMS_URL%%">Read booking terms</a>
+      <p class="route-eyebrow">COMPARE BEFORE YOU BOOK</p>
+      <h2>Review the full itinerary</h2>
+      <ul class="route-checklist">
+        <li>Final total for your dates and traveler count</li>
+        <li>One-way or round-trip dates, times, and stops</li>
+        <li>Airline and operating carrier shown on the result</li>
+        <li>Fare rules, baggage terms, and change or cancellation conditions</li>
+        <li>Taxes, agency fees, and optional charges before payment</li>
+      </ul>
     </article>
+    <article class="route-card">
+      <p class="route-eyebrow">TRIP DATES</p>
+      <h2>%%DATE_HEADING%%</h2>
+      <p>%%DATE_TEXT%%</p>
+      <a href="%%SEARCH_URL%%">Search %%ORIGIN_CODE%% to %%DEST_CODE%%</a>
+    </article>
+    <article class="route-card">
+      <p class="route-eyebrow">AIRPORT PLANNING</p>
+      <h2>%%PLANNING_HEADING%%</h2>
+      <p>%%PLANNING_TEXT%%</p>
+      <nav class="route-resource-links" aria-label="Official airport resources">%%RESOURCE_LINKS%%</nav>
+    </article>
+  </section>
+  <section class="route-extra-grid" aria-label="Route planning tips">
+    %%ROUTE_TIPS%%
+  </section>
+  <section class="route-faq route-card">
+    <p class="route-eyebrow">ROUTE QUESTIONS</p>
+    <h2>Questions about %%ROUTE_NAME%%</h2>
+    <div class="route-faq-list">%%ROUTE_FAQ%%</div>
   </section>
   <section class="route-about">
     <h2>Book with an independent travel agency</h2>
     <p>%%BRAND%% is operated by %%LEGAL_NAME%%. It is independent from %%AIRLINE%% and is not the airline's official website. For bookings made directly with Delta, contact Delta. For bookings made through us, contact our customer support team.</p>
     <p>Phone support is available 24/7. You can also email <a href="%%EMAIL_URL%%">%%EMAIL%%</a>.</p>
-    <p><a href="%%PRIVACY_URL%%">Privacy policy</a> · <a href="%%TERMS_URL%%">Terms and conditions</a></p>
+    <p><a href="%%TERMS_URL%%">Booking terms</a> · <a href="%%PRIVACY_URL%%">Privacy policy</a></p>
   </section>
   <section class="route-related">
-    <h2>Other current U.S. route pages</h2>
-    <nav class="route-links" aria-label="Other route pages">%%RELATED_LINKS%%</nav>
+    <h2>Other U.S. route guides</h2>
+    <nav class="route-links" aria-label="Other route guides">%%RELATED_LINKS%%</nav>
+    <p><a href="%%DIRECTORY_URL%%">Browse all six U.S. route guides</a></p>
   </section>
 </main>
 <footer class="route-footer">
   <p><strong>%%BRAND%%</strong> is an independent travel agency, not an airline or official airline website.</p>
   <p>Operated by %%LEGAL_NAME%% · <a href="%%TEL_URL%%">%%PHONE%%</a> · <a href="%%EMAIL_URL%%">%%EMAIL%%</a></p>
-  <p><a href="/">Home</a> · <a href="%%PRIVACY_URL%%">Privacy policy</a> · <a href="%%TERMS_URL%%">Terms and conditions</a></p>
+  <p><a href="/">Home</a> · <a href="%%DIRECTORY_URL%%">U.S. route guides</a> · <a href="%%PRIVACY_URL%%">Privacy policy</a> · <a href="%%TERMS_URL%%">Terms and conditions</a></p>
 </footer>
 </body>
 </html>

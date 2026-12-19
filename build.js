@@ -39,6 +39,10 @@ if (fares.length) {
   if (deals['return'] < deals.depart) fail('"deals.return" is before "deals.depart".');
 }
 
+let routeContent;
+try { routeContent = JSON.parse(fs.readFileSync(path.join(SRC, 'route-content.json'), 'utf8')); }
+catch (e) { fail('src/route-content.json is not valid JSON (' + e.message + ').'); }
+
 const airline = cfg.airline || {};
 if (!String(cfg.legalName || '').trim()) fail('"legalName" is empty in site.config.json. The page needs to say who operates it.');
 if (!String(airline.name || '').trim() || !String(airline.website || '').trim()) fail('"airline" needs a "name" and a "website", for example "Delta Air Lines" and "delta.com".');
@@ -159,6 +163,7 @@ const analyticsScript = ga4MeasurementId ? `window.dataLayer=window.dataLayer||[
 const analyticsTag = ga4MeasurementId ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4MeasurementId) + '"></script>\n<script>' + analyticsScript + '</script>' : '';
 const routeTemplate = read('route-template.html');
 const routeCss = read('route-styles.css');
+const directoryTemplate = read('routes-index-template.html');
 const routeSlug = (from, to) => String(from).toLowerCase() + '-' + String(to).toLowerCase();
 const dateLabel = (value) => new Date(value + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const dateShort = (value) => new Date(value + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -172,38 +177,59 @@ fares.forEach((fare) => {
   const slug = routeSlug(fare.from, fare.to);
   if (routeSeen.has(slug)) return;
   routeSeen.add(slug);
+  const content = routeContent[slug];
+  if (!content || !content.title || !content.h1 || !content.description || !Array.isArray(content.resources) || !Array.isArray(content.tips) || !Array.isArray(content.faqs)) fail('src/route-content.json needs complete SEO content for ' + slug + '.');
   const foundTime = Date.parse(deals.found + 'T00:00:00Z');
-  const currentFare = isDate(deals.found) && isDate(deals.depart) && isDate(deals['return']) && deals.depart >= todayUtc && deals['return'] >= todayUtc && Number.isFinite(foundTime) && Date.now() - foundTime <= 30 * 86400000 && Number(fare.price) > 0;
+  const hasDatedSample = isDate(deals.found) && isDate(deals.depart) && isDate(deals['return']) && deals.depart >= todayUtc && deals['return'] >= todayUtc && Number.isFinite(foundTime) && Date.now() - foundTime <= 30 * 86400000 && Number(fare.price) > 0;
   const routeName = origin[1] + ' to ' + destination[1];
   const routeCanonical = canonicalOrigin + '/routes/' + slug + '/';
-  const title = 'Delta flights from ' + origin[1] + ' to ' + destination[1] + ' | ' + cfg.brand;
+  const title = content.title;
+  const description = content.description;
   const priceText = '$' + Number(fare.price).toLocaleString('en-US');
-  const description = currentFare
-    ? 'Compare Delta flights from ' + origin[1] + ' (' + fare.from + ') to ' + destination[1] + ' (' + fare.to + '). Sample round trip from ' + priceText + '; check current availability.'
-    : 'Compare Delta flights from ' + origin[1] + ' (' + fare.from + ') to ' + destination[1] + ' (' + fare.to + '). Search your dates or call ' + cfg.brand + ', an independent travel agency.';
-  const priceBlock = currentFare
-    ? '<p class="route-price">From ' + esc(priceText) + '</p><p class="route-price-caption">per person, round trip; taxes and fees included</p><p class="route-price-detail">Found ' + esc(dateShort(deals.found)) + ' for ' + esc(dateShort(deals.depart)) + ' to ' + esc(dateShort(deals['return'])) + '.</p>'
+  const priceBlock = hasDatedSample
+    ? '<p class="route-eyebrow">DATED SAMPLE FARE · VERIFY CURRENT AVAILABILITY</p><p class="route-price">' + esc(priceText) + '</p><p class="route-price-caption">per person, round trip; taxes and fees included</p><p class="route-price-detail">Sample found ' + esc(dateShort(deals.found)) + ' for travel ' + esc(dateShort(deals.depart)) + ' to ' + esc(dateShort(deals['return'])) + '.</p><p class="route-price-detail">Search your own dates for current options; this dated sample is not a live quote.</p>'
     : '<p class="route-no-fare">Check current availability</p><p class="route-price-detail">No current sample fare is published for this route. Search your dates for available options.</p>';
+  const breadcrumbName = routeName + ' (' + fare.from + ' to ' + fare.to + ')';
   const schema = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'WebPage', '@id': routeCanonical + '#webpage',
-    url: routeCanonical, name: title, description, inLanguage: 'en-US',
-    isPartOf: { '@id': canonicalOrigin + '/#website' }, about: { '@id': canonicalOrigin + '/#organization' }
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage', '@id': routeCanonical + '#webpage',
+        url: routeCanonical, name: title, description, inLanguage: 'en-US',
+        isPartOf: { '@id': canonicalOrigin + '/#website' }, about: { '@id': canonicalOrigin + '/#organization' }
+      },
+      {
+        '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalOrigin + '/' },
+          { '@type': 'ListItem', position: 2, name: 'U.S. route guides', item: canonicalOrigin + '/routes/' },
+          { '@type': 'ListItem', position: 3, name: breadcrumbName, item: routeCanonical }
+        ]
+      }
+    ]
   }).replace(/</g, '\\u003c');
   routePages.push({
-    slug, canonical: routeCanonical, routeName, from: fare.from, to: fare.to,
-    origin, destination, title, description, priceText, currentFare,
+    slug, canonical: routeCanonical, routeName, breadcrumbName, from: fare.from, to: fare.to,
+    origin, destination, content, title, description, priceText, hasDatedSample,
     departLabel: isDate(deals.depart) ? dateLabel(deals.depart) : '', returnLabel: isDate(deals['return']) ? dateLabel(deals['return']) : '',
     schema, priceBlock
   });
 });
+const directoryUrl = canonicalOrigin + '/routes/';
 routePages.forEach((route) => {
   const relatedLinks = routePages.filter((other) => other.slug !== route.slug)
-    .map((other) => '<a href="/routes/' + esc(other.slug) + '/">' + esc(other.routeName) + '</a>').join('');
+    .map((other) => '<a href="/routes/' + esc(other.slug) + '/">' + esc(other.breadcrumbName + ' route guide') + '</a>').join('');
   const searchUrl = '/?from=' + encodeURIComponent(route.from) + '&to=' + encodeURIComponent(route.to) + '#search';
+  const resourceLinks = route.content.resources.map((resource) => '<a href="' + esc(resource.url) + '">' + esc(resource.label) + '</a>').join('');
+  const routeTips = route.content.tips.map((tip) => '<article class="route-tip-card"><h2>' + esc(tip.heading) + '</h2><p>' + esc(tip.text) + '</p></article>').join('');
+  const routeFaq = route.content.faqs.map((faq) => '<details><summary>' + esc(faq.question) + '</summary><p>' + esc(faq.answer) + '</p></details>').join('');
   const values = {
     TITLE: esc(route.title), DESCRIPTION: esc(route.description), CANONICAL_URL: esc(route.canonical), BRAND: esc(cfg.brand),
     AIRLINE: esc(airline.name), SOCIAL_IMAGE: esc(canonicalOrigin + '/images/hero-sky.jpg'), ROUTE_SCHEMA: route.schema,
+    SOCIAL_IMAGE_ALT: esc(cfg.brand + ' U.S. flight route guide for ' + route.breadcrumbName),
     ANALYTICS_TAG: analyticsTag, TERMS_URL: esc(cfg.termsUrl || ''), PRIVACY_URL: esc(cfg.privacyUrl || ''), ROUTE_NAME: esc(route.routeName),
+    ROUTE_HEADING: esc(route.content.h1), INTRO: esc(route.content.intro), DATE_HEADING: esc(route.content.dateHeading), DATE_TEXT: esc(route.content.dateText),
+    PLANNING_HEADING: esc(route.content.planningHeading), PLANNING_TEXT: esc(route.content.planningText), ROUTE_BREADCRUMB: esc(route.breadcrumbName),
+    RESOURCE_LINKS: resourceLinks, ROUTE_TIPS: routeTips, ROUTE_FAQ: routeFaq, DIRECTORY_URL: '/routes/',
     ORIGIN_CITY: esc(route.origin[1]), ORIGIN_CODE: esc(route.from), ORIGIN_STATE: esc(route.origin[2]), ORIGIN_AIRPORT: esc(route.origin[3]),
     DEST_CITY: esc(route.destination[1]), DEST_CODE: esc(route.to), DEST_STATE: esc(route.destination[2]), DEST_AIRPORT: esc(route.destination[3]),
     PRICE_BLOCK: route.priceBlock, SEARCH_URL: esc(searchUrl), TEL_URL: esc(page.tel()), PHONE: esc(cfg.phone),
@@ -211,8 +237,27 @@ routePages.forEach((route) => {
   };
   route.html = routeTemplate.replace(/%%([A-Z_]+)%%/g, (match, key) => Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match);
 });
+const directoryCards = routePages.map((route) => '<article class="route-directory-card"><h3><a href="/routes/' + esc(route.slug) + '/">' + esc(route.breadcrumbName) + '</a></h3><p>' + esc(route.content.intro) + '</p><a href="/routes/' + esc(route.slug) + '/">View route guide</a></article>').join('');
+const directorySchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', '@id': directoryUrl + '#webpage', url: directoryUrl, name: 'U.S. flight route guides | ' + cfg.brand, description: 'Browse six U.S. airport-pair flight guides and compare current travel dates.', inLanguage: 'en-US', isPartOf: { '@id': canonicalOrigin + '/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalOrigin + '/' },
+      { '@type': 'ListItem', position: 2, name: 'U.S. route guides', item: directoryUrl }
+    ] }
+  ]
+}).replace(/</g, '\\u003c');
+const directoryValues = {
+  BRAND: esc(cfg.brand), AIRLINE: esc(airline.name), LEGAL_NAME: esc(cfg.legalName),
+  DIRECTORY_CANONICAL: esc(directoryUrl), SOCIAL_IMAGE: esc(canonicalOrigin + '/images/hero-sky.jpg'), DIRECTORY_SCHEMA: directorySchema,
+  ANALYTICS_TAG: analyticsTag, ROUTE_CARDS: directoryCards, TEL_URL: esc(page.tel()), PHONE: esc(cfg.phone),
+  EMAIL_URL: esc('mailto:' + (cfg.supportEmail || '')), EMAIL: esc(cfg.supportEmail || ''),
+  PRIVACY_URL: esc(cfg.privacyUrl || ''), TERMS_URL: esc(cfg.termsUrl || '')
+};
+const directoryHtml = directoryTemplate.replace(/%%([A-Z_]+)%%/g, (match, key) => Object.prototype.hasOwnProperty.call(directoryValues, key) ? String(directoryValues[key]) : match);
 const robotsTxt = ['User-agent: *', 'Allow: /', 'Sitemap: ' + canonicalOrigin + '/sitemap.xml', ''].join('\n');
-const sitemapEntries = [canonicalUrl].concat(routePages.map((route) => route.canonical)).map((url) => '  <url><loc>' + xmlEsc(url) + '</loc></url>');
+const sitemapEntries = [canonicalUrl, directoryUrl].concat(routePages.map((route) => route.canonical)).map((url) => '  <url><loc>' + xmlEsc(url) + '</loc></url>');
 const sitemapXml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'].concat(sitemapEntries, ['</urlset>', '']).join('\n');
 const icon = paint("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232459E6'/%3E%3Cpath d='M7 15.5 25 7l-7.5 18-2-7.800z' fill='%23fff'/%3E%3C/svg%3E");
 
@@ -282,6 +327,8 @@ routePages.forEach((route) => {
   fs.mkdirSync(routeDir, { recursive: true });
   fs.writeFileSync(path.join(routeDir, 'index.html'), route.html);
 });
+fs.mkdirSync(path.join(OUT, 'routes'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'routes', 'index.html'), directoryHtml);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), robotsTxt);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemapXml);
 

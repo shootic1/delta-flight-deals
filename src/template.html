@@ -11,6 +11,7 @@
 <nav class="nav" aria-label="Main">
 <a href="#search">Explore Flights</a>
 <a href="#deals">Flight Deals</a>
+<a href="/routes/">U.S. Route Guides</a>
 <a href="#destinations">Destinations</a>
 <a href="#help">Help Center</a>
 </nav>
@@ -22,6 +23,7 @@
 <nav class="mnav" aria-label="Mobile">
 <a href="#search" onClick="{{ closeAll }}">Explore Flights</a>
 <a href="#deals" onClick="{{ closeAll }}">Flight Deals</a>
+<a href="/routes/" onClick="{{ closeAll }}">U.S. Route Guides</a>
 <a href="#destinations" onClick="{{ closeAll }}">Destinations</a>
 <a href="#help" onClick="{{ closeAll }}">Help Center</a>
 </nav>
@@ -200,7 +202,7 @@
 </article>
 </sc-for>
 </div>
-<nav class="route-guide-index" aria-label="Delta flight route guides"><span style="margin-right: 8px; font-weight: 600">Explore a route:</span><sc-for list="{{ deals }}" as="d"><a href="{{ d.routeUrl }}" class="deal-alt">{{ d.name }} route guide</a></sc-for></nav>
+<nav class="route-guide-index" aria-label="U.S. flight route guides"><span style="margin-right: 8px; font-weight: 600">Explore a route:</span><sc-for list="{{ deals }}" as="d"><a href="{{ d.routeUrl }}" class="deal-alt">{{ d.name }} route guide</a></sc-for><a href="/routes/" class="deal-alt">Browse all six route guides</a></nav>
 <p style="margin: 24px 0 0; max-width: 880px; font-size: 14px; line-height: 1.6; color: #51607A">Fares are per person for one adult in economy, round trip, with taxes and fees included. We found them on {{ foundLabel }} for the travel dates shown. Fares and seats change often and aren't guaranteed until you book, so the price <span class="on-web">you see when you search</span><span class="on-call">we quote when you call</span> may be higher or lower.</p>
 <div class="callband">
 <div style="flex: 1 1 420px; min-width: 0">
@@ -318,6 +320,7 @@
 <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px">
 <a href="#search" style="padding: 12px 0">Explore Flights</a>
 <a href="#deals" style="padding: 12px 0">Flight Deals</a>
+<a href="/routes/" style="padding: 12px 0">U.S. Route Guides</a>
 <a href="#how" style="padding: 12px 0">How It Works</a>
 <a href="#help" style="padding: 12px 0">Help Center</a>
 <a href="{{ privacyUrl }}" target="_blank" rel="noopener" style="padding: 12px 0">Privacy Policy</a>
