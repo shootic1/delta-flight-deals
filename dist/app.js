@@ -236,8 +236,26 @@ class Component extends DCLogic {
       const list = (Array.isArray(raw) ? raw : []).filter((c) => this.ap(c)).slice(0, 5);
       if (list.length) this.setState({ recent: list });
     } catch (x) {}
+    this._updateMobileBar = () => {
+      try {
+        const hero = document.querySelector('.hero');
+        const show = !hero || hero.getBoundingClientRect().bottom <= window.innerHeight * 0.35;
+        document.documentElement.classList.toggle('mbar-visible', show);
+      } catch (x) {}
+    };
+    try {
+      window.addEventListener('scroll', this._updateMobileBar, { passive: true });
+      window.addEventListener('resize', this._updateMobileBar);
+      this._updateMobileBar();
+    } catch (x) {}
   }
-  componentWillUnmount() { clearTimeout(this._t); }
+  componentWillUnmount() {
+    clearTimeout(this._t);
+    try {
+      window.removeEventListener('scroll', this._updateMobileBar);
+      window.removeEventListener('resize', this._updateMobileBar);
+    } catch (x) {}
+  }
   remember(code) {
     const list = [code].concat((this.state.recent || []).filter((c) => c !== code)).slice(0, 5);
     try { window.localStorage.setItem('ff_recent_airports', JSON.stringify(list)); } catch (x) {}
