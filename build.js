@@ -22,6 +22,8 @@ const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
 if (!String(cfg.brand || '').trim()) fail('"brand" is empty in site.config.json.');
 if (String(cfg.phone || '').replace(/\D/g, '').length < 10) fail('"phone" needs a full 10-digit number, for example (888) 910-0597.');
 if (!/^https:\/\//.test(String(cfg.resultsSite || ''))) fail('"resultsSite" must start with https://');
+const ga4MeasurementId = String(cfg.ga4MeasurementId || '').trim();
+if (ga4MeasurementId && !/^G-[A-Z0-9]{6,}$/.test(ga4MeasurementId)) fail('"ga4MeasurementId" must be a Google Analytics 4 Measurement ID like G-XXXXXXXXXX.');
 let canonicalOrigin;
 try {
   const publicUrl = new URL(String(cfg.siteUrl || ''));
@@ -152,8 +154,66 @@ const structuredData = JSON.stringify({
     }
   ]
 }).replace(/</g, '\\u003c');
+const analyticsHosts = Array.from(new Set([new URL(canonicalOrigin).hostname, new URL(cfg.resultsSite).hostname]));
+const analyticsScript = ga4MeasurementId ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false});gtag('config',${JSON.stringify(ga4MeasurementId)},${JSON.stringify({ allow_google_signals: false, allow_ad_personalization_signals: false, linker: { domains: analyticsHosts } })});document.addEventListener('click',function(e){var n=e.target;while(n&&n!==document){if(n.matches&&n.matches('a[href^="tel:"]')){gtag('event','phone_click',{link_url:n.href,transport_type:'beacon'});break;}n=n.parentNode;}},true);` : '';
+const analyticsTag = ga4MeasurementId ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4MeasurementId) + '"></script>\n<script>' + analyticsScript + '</script>' : '';
+const routeTemplate = read('route-template.html');
+const routeCss = read('route-styles.css');
+const routeSlug = (from, to) => String(from).toLowerCase() + '-' + String(to).toLowerCase();
+const dateLabel = (value) => new Date(value + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const dateShort = (value) => new Date(value + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const todayUtc = new Date().toISOString().slice(0, 10);
+const airportByCode = new Map(airportData.map((a) => [a[0], a]));
+const routeSeen = new Set();
+const routePages = [];
+fares.forEach((fare) => {
+  const origin = airportByCode.get(fare.from), destination = airportByCode.get(fare.to);
+  if (!origin || !destination || origin[4] !== 'United States' || destination[4] !== 'United States') return;
+  const slug = routeSlug(fare.from, fare.to);
+  if (routeSeen.has(slug)) return;
+  routeSeen.add(slug);
+  const foundTime = Date.parse(deals.found + 'T00:00:00Z');
+  const currentFare = isDate(deals.found) && isDate(deals.depart) && isDate(deals['return']) && deals.depart >= todayUtc && deals['return'] >= todayUtc && Number.isFinite(foundTime) && Date.now() - foundTime <= 30 * 86400000 && Number(fare.price) > 0;
+  const routeName = origin[1] + ' to ' + destination[1];
+  const routeCanonical = canonicalOrigin + '/routes/' + slug + '/';
+  const title = 'Delta flights from ' + origin[1] + ' to ' + destination[1] + ' | ' + cfg.brand;
+  const priceText = '$' + Number(fare.price).toLocaleString('en-US');
+  const description = currentFare
+    ? 'Compare Delta flights from ' + origin[1] + ' (' + fare.from + ') to ' + destination[1] + ' (' + fare.to + '). Sample round trip from ' + priceText + '; check current availability.'
+    : 'Compare Delta flights from ' + origin[1] + ' (' + fare.from + ') to ' + destination[1] + ' (' + fare.to + '). Search your dates or call ' + cfg.brand + ', an independent travel agency.';
+  const priceBlock = currentFare
+    ? '<p class="route-price">From ' + esc(priceText) + '</p><p class="route-price-caption">per person, round trip; taxes and fees included</p><p class="route-price-detail">Found ' + esc(dateShort(deals.found)) + ' for ' + esc(dateShort(deals.depart)) + ' to ' + esc(dateShort(deals['return'])) + '.</p>'
+    : '<p class="route-no-fare">Check current availability</p><p class="route-price-detail">No current sample fare is published for this route. Search your dates for available options.</p>';
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': routeCanonical + '#webpage',
+    url: routeCanonical, name: title, description, inLanguage: 'en-US',
+    isPartOf: { '@id': canonicalOrigin + '/#website' }, about: { '@id': canonicalOrigin + '/#organization' }
+  }).replace(/</g, '\\u003c');
+  routePages.push({
+    slug, canonical: routeCanonical, routeName, from: fare.from, to: fare.to,
+    origin, destination, title, description, priceText, currentFare,
+    departLabel: isDate(deals.depart) ? dateLabel(deals.depart) : '', returnLabel: isDate(deals['return']) ? dateLabel(deals['return']) : '',
+    schema, priceBlock
+  });
+});
+routePages.forEach((route) => {
+  const relatedLinks = routePages.filter((other) => other.slug !== route.slug)
+    .map((other) => '<a href="/routes/' + esc(other.slug) + '/">' + esc(other.routeName) + '</a>').join('');
+  const searchUrl = '/?from=' + encodeURIComponent(route.from) + '&to=' + encodeURIComponent(route.to) + '#search';
+  const values = {
+    TITLE: esc(route.title), DESCRIPTION: esc(route.description), CANONICAL_URL: esc(route.canonical), BRAND: esc(cfg.brand),
+    AIRLINE: esc(airline.name), SOCIAL_IMAGE: esc(canonicalOrigin + '/images/hero-sky.jpg'), ROUTE_SCHEMA: route.schema,
+    ANALYTICS_TAG: analyticsTag, TERMS_URL: esc(cfg.termsUrl || ''), PRIVACY_URL: esc(cfg.privacyUrl || ''), ROUTE_NAME: esc(route.routeName),
+    ORIGIN_CITY: esc(route.origin[1]), ORIGIN_CODE: esc(route.from), ORIGIN_STATE: esc(route.origin[2]), ORIGIN_AIRPORT: esc(route.origin[3]),
+    DEST_CITY: esc(route.destination[1]), DEST_CODE: esc(route.to), DEST_STATE: esc(route.destination[2]), DEST_AIRPORT: esc(route.destination[3]),
+    PRICE_BLOCK: route.priceBlock, SEARCH_URL: esc(searchUrl), TEL_URL: esc(page.tel()), PHONE: esc(cfg.phone),
+    LEGAL_NAME: esc(cfg.legalName), EMAIL: esc(cfg.supportEmail || ''), EMAIL_URL: esc('mailto:' + (cfg.supportEmail || '')), RELATED_LINKS: relatedLinks
+  };
+  route.html = routeTemplate.replace(/%%([A-Z_]+)%%/g, (match, key) => Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match);
+});
 const robotsTxt = ['User-agent: *', 'Allow: /', 'Sitemap: ' + canonicalOrigin + '/sitemap.xml', ''].join('\n');
-const sitemapXml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', '  <url><loc>' + xmlEsc(canonicalUrl) + '</loc></url>', '</urlset>', ''].join('\n');
+const sitemapEntries = [canonicalUrl].concat(routePages.map((route) => route.canonical)).map((url) => '  <url><loc>' + xmlEsc(url) + '</loc></url>');
+const sitemapXml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'].concat(sitemapEntries, ['</urlset>', '']).join('\n');
 const icon = paint("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232459E6'/%3E%3Cpath d='M7 15.5 25 7l-7.5 18-2-7.800z' fill='%23fff'/%3E%3C/svg%3E");
 
 const html = [
@@ -162,6 +222,7 @@ const html = [
   '<head>',
   '<meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
+  analyticsTag,
   '<title>' + esc(title) + '</title>',
   '<meta name="description" content="' + esc(description) + '">',
   '<link rel="canonical" href="' + esc(canonicalUrl) + '">',
@@ -212,9 +273,15 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'images'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
 fs.writeFileSync(path.join(OUT, 'styles.css'), css);
+fs.writeFileSync(path.join(OUT, 'route-styles.css'), routeCss);
 fs.writeFileSync(path.join(OUT, 'app.js'), runtimeSrc + '\n' + logicSrc + '\n' + boot);
 fs.writeFileSync(path.join(OUT, 'airports.js'), 'globalThis.AIRPORT_DATA = ' + JSON.stringify(airportData) + ';\n');
 fs.readdirSync(path.join(SRC, 'images')).forEach((f) => fs.copyFileSync(path.join(SRC, 'images', f), path.join(OUT, 'images', f)));
+routePages.forEach((route) => {
+  const routeDir = path.join(OUT, 'routes', route.slug);
+  fs.mkdirSync(routeDir, { recursive: true });
+  fs.writeFileSync(path.join(routeDir, 'index.html'), route.html);
+});
 fs.writeFileSync(path.join(OUT, 'robots.txt'), robotsTxt);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemapXml);
 

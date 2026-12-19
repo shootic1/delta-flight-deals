@@ -53,6 +53,15 @@ class Component extends DCLogic {
       const list = (Array.isArray(raw) ? raw : []).filter((c) => this.ap(c)).slice(0, 5);
       if (list.length) this.setState({ recent: list });
     } catch (x) {}
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const from = String(params.get('from') || '').toUpperCase();
+      const to = String(params.get('to') || '').toUpperCase();
+      const initial = {};
+      if (this.ap(from)) { initial.from = from; initial.fromQ = this.label(from); }
+      if (this.ap(to)) { initial.to = to; initial.toQ = this.label(to); }
+      if (Object.keys(initial).length) this.setState(initial);
+    } catch (x) {}
     this._updateMobileBar = () => {
       try {
         const hero = document.querySelector('.hero');
@@ -175,6 +184,9 @@ class Component extends DCLogic {
   focusLater(id) { setTimeout(() => { try { const el = document.getElementById(id); if (el) el.focus({ preventScroll: true }); } catch (x) {} }, 40); }
   toSearch() { try { const el = document.getElementById('search'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {} }
   calView(k) { const d = k ? this.parts(k) : new Date(); return { vy: d.getFullYear(), vm: d.getMonth() }; }
+  trackEvent(name, params) {
+    try { if (typeof window !== 'undefined' && typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ transport_type: 'beacon' }, params || {})); } catch (x) {}
+  }
 
   pick(which, code) {
     const s = this.state, err = Object.assign({}, s.err), n = { open: null, resultUrl: null, recent: this.remember(code) };
@@ -276,6 +288,7 @@ class Component extends DCLogic {
     }
     if (this.callOnly()) { this.showCallMsg(); return; }
     const url = this.buildUrl();
+    this.trackEvent('flight_search', { origin: s.from, destination: s.to, trip_type: s.trip, cabin: s.cabin, travelers: s.adults + s.children + s.infants });
     this.setState({ loading: true, open: null, err: {}, resultUrl: null });
     clearTimeout(this._t);
     this._t = setTimeout(() => {
@@ -337,6 +350,7 @@ class Component extends DCLogic {
       const name = this.ap(r[0]).city + ' to ' + this.ap(r[1]).city;
       return {
         a: r[0], b: r[1], from: this.ap(r[0]).city, name: name, price: '$' + Number(r[2]).toLocaleString('en-US'), dates: this.short(dd.depart) + ' to ' + this.short(dd.ret),
+        routeUrl: '/routes/' + r[0].toLowerCase() + '-' + r[1].toLowerCase() + '/',
         url: this.dealUrl(r[0], r[1], dd.depart, dd.ret), aria: 'View deal: ' + name + ', round trip from $' + r[2],
         tel: telHref, accent: accentL, ink: accentLInk, callAria: 'Call a travel expert about the ' + name + ' deal',
         other: () => this.go(r[1], r[0])
