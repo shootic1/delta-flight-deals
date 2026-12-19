@@ -39,16 +39,17 @@ Edit `site.config.json`. You can do this on GitHub with the pencil button.
 | `theme` | Colour theme of the whole page: `navy`, `teal`, `forest`, `royal`, `midnight`, `ink`, `delta-ref` or `jal-ref`. The pictures in `src/images` are not recoloured, so swap them too if you change this. |
 | `resultsSite` | Site that search results and deal links open on. |
 | `privacyUrl`, `termsUrl` | Where the Privacy Policy and Terms links go. |
+| `siteUrl` | The canonical public HTTPS origin used in page metadata, `robots.txt` and `sitemap.xml`. Update it if the site moves to a custom domain. |
 | `airline` | The airline this page is about: its name, short name, website and loyalty program. `routesText` and `areaText` are the words used for where it flies, for example "on routes between the U.S. and Japan". |
 | `popularAirports` | Airport codes suggested first in the search boxes. |
 | `destinations` | The four destination tiles: airport `code`, `city`, a line of `text` and a picture from `src/images`. |
-| `hideFromSearchEngines` | `true` keeps the page out of Google and Bing search results (ads still work). Set to `false` once the page is on your real domain, if you want it indexed. |
+| `hideFromSearchEngines` | `true` keeps the page out of Google and Bing search results (ads still work). Set to `false` only when you want public indexing and the page's fare information is accurate and current. |
 | `callToBookOnPhonesAndTablets` | `true`: on phones and tablets, Search shows a "Call to get this deal" message with a call button instead of opening the results site, and the "View online" deal links are hidden. `false`: phones and tablets work the same as computers. |
 | `deals.found` | Date the fares were checked, as `YYYY-MM-DD`. Shown on the page. |
 | `deals.depart`, `deals.return` | Travel dates the fares are for. |
 | `deals.fares` | One line per deal: `from` and `to` airport codes and the round-trip `price` per person. |
 
-Update the fares often. The page shows the date they were found, and it hides the deals by itself once the departure date has passed.
+Update the fares often. The page shows the date they were found, and it hides the deals by itself once the departure date has passed. For lasting SEO, prefer a custom business domain; if the public address changes, update `siteUrl` so the canonical, Open Graph URL, robots sitemap reference and sitemap all point to that same origin.
 If a setting is wrong, the Vercel build stops and its log says what to fix. The old version stays live until then.
 
 ## Phones and tablets

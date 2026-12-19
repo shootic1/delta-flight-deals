@@ -10,7 +10,8 @@
   "resultsSite": "https://www.cheapticketsdeal.com",
   "privacyUrl": "https://www.cheapticketsdeal.com/privacy-policy",
   "termsUrl": "https://www.cheapticketsdeal.com/terms-and-conditions",
-  "hideFromSearchEngines": true,
+  "siteUrl": "https://delta-flight-deals.vercel.app",
+  "hideFromSearchEngines": false,
   "callToBookOnPhonesAndTablets": true,
   "airline": {
     "name": "Delta Air Lines",

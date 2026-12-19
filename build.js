@@ -22,6 +22,14 @@ const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
 if (!String(cfg.brand || '').trim()) fail('"brand" is empty in site.config.json.');
 if (String(cfg.phone || '').replace(/\D/g, '').length < 10) fail('"phone" needs a full 10-digit number, for example (888) 910-0597.');
 if (!/^https:\/\//.test(String(cfg.resultsSite || ''))) fail('"resultsSite" must start with https://');
+let canonicalOrigin;
+try {
+  const publicUrl = new URL(String(cfg.siteUrl || ''));
+  if (publicUrl.protocol !== 'https:' || publicUrl.pathname !== '/' || publicUrl.search || publicUrl.hash) throw new Error('invalid origin');
+  canonicalOrigin = publicUrl.origin;
+} catch (e) {
+  fail('"siteUrl" must be an HTTPS origin without a path, query or fragment.');
+}
 const deals = cfg.deals || {};
 const fares = Array.isArray(deals.fares) ? deals.fares : [];
 if (fares.length) {
@@ -110,8 +118,13 @@ const deviceCheck = !callToBook ? '' : '<script>(function(){try{var n=navigator,
 
 // ---- write the files ---------------------------------------------------------------------------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const title = airline.name + ' Flight Deals | ' + cfg.brand;
-const description = 'Call a ' + cfg.brand + ' travel expert or search online for ' + airline.name + ' flights. ' + cfg.brand + ' is an independent travel agency, not ' + airline.name + '.';
+const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+const title = 'Book ' + (airline.shortName || airline.name) + ' Flights & Find Flight Deals | ' + cfg.brand;
+const description = 'Book ' + (airline.shortName || airline.name) + ' flights online or by phone with ' + cfg.brand + '. Compare fares on popular U.S. routes and get help from an independent travel agency.';
+const canonicalUrl = canonicalOrigin + '/';
+const socialImage = canonicalOrigin + '/images/hero-sky.jpg';
+const robotsTxt = ['User-agent: *', 'Allow: /', 'Sitemap: ' + canonicalOrigin + '/sitemap.xml', ''].join('\n');
+const sitemapXml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', '  <url><loc>' + xmlEsc(canonicalUrl) + '</loc></url>', '</urlset>', ''].join('\n');
 const icon = paint("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232459E6'/%3E%3Cpath d='M7 15.5 25 7l-7.5 18-2-7.800z' fill='%23fff'/%3E%3C/svg%3E");
 
 const html = [
@@ -122,6 +135,19 @@ const html = [
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
   '<title>' + esc(title) + '</title>',
   '<meta name="description" content="' + esc(description) + '">',
+  '<link rel="canonical" href="' + esc(canonicalUrl) + '">',
+  '<meta property="og:type" content="website">',
+  '<meta property="og:site_name" content="' + esc(cfg.brand) + '">',
+  '<meta property="og:title" content="' + esc(title) + '">',
+  '<meta property="og:description" content="' + esc(description) + '">',
+  '<meta property="og:url" content="' + esc(canonicalUrl) + '">',
+  '<meta property="og:image" content="' + esc(socialImage) + '">',
+  '<meta property="og:image:alt" content="' + esc(cfg.brand + ' Delta Air Lines flight booking and deals') + '">',
+  '<meta property="og:locale" content="en_US">',
+  '<meta name="twitter:card" content="summary_large_image">',
+  '<meta name="twitter:title" content="' + esc(title) + '">',
+  '<meta name="twitter:description" content="' + esc(description) + '">',
+  '<meta name="twitter:image" content="' + esc(socialImage) + '">',
   cfg.hideFromSearchEngines ? '<meta name="robots" content="noindex, follow">' : '',
   '<meta name="theme-color" content="' + paint('#071226') + '">',
   '<meta name="format-detection" content="telephone=yes">',
@@ -157,7 +183,9 @@ fs.writeFileSync(path.join(OUT, 'index.html'), html);
 fs.writeFileSync(path.join(OUT, 'styles.css'), css);
 fs.writeFileSync(path.join(OUT, 'app.js'), runtimeSrc + '\n' + logicSrc + '\n' + boot);
 fs.readdirSync(path.join(SRC, 'images')).forEach((f) => fs.copyFileSync(path.join(SRC, 'images', f), path.join(OUT, 'images', f)));
+fs.writeFileSync(path.join(OUT, 'robots.txt'), robotsTxt);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemapXml);
 
 const kb = (f) => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB';
-console.log('Built dist/  index.html ' + kb('index.html') + ', app.js ' + kb('app.js') + ', styles.css ' + kb('styles.css'));
+console.log('Built dist/  index.html ' + kb('index.html') + ', app.js ' + kb('app.js') + ', styles.css ' + kb('styles.css') + ', robots.txt, sitemap.xml');
 console.log('Airline: ' + airline.name + ' | Theme: ' + themeName + ' | Brand: ' + cfg.brand + ' | Phone: ' + cfg.phone + ' | Deals shown: ' + page.renderVals().deals.length + (callToBook ? ' | Phones and tablets: call to book' : '') + (cfg.hideFromSearchEngines ? ' | Hidden from search engines' : ''));
