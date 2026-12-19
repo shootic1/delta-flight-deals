@@ -134,13 +134,31 @@ const title = 'Book ' + (airline.shortName || airline.name) + ' Flights & Find F
 const description = 'Book ' + (airline.shortName || airline.name) + ' flights online or by phone with ' + cfg.brand + '. Compare fares on popular U.S. routes and get help from an independent travel agency.';
 const canonicalUrl = canonicalOrigin + '/';
 const socialImage = canonicalOrigin + '/images/hero-sky.jpg';
+const organizationId = canonicalOrigin + '/#organization';
+const websiteId = canonicalOrigin + '/#website';
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': organizationId, name: cfg.brand, legalName: cfg.legalName,
+      url: canonicalUrl, telephone: page.tel().replace(/^tel:/, ''), description,
+      areaServed: { '@type': 'Country', name: 'United States' },
+      contactPoint: [{ '@type': 'ContactPoint', telephone: page.tel().replace(/^tel:/, ''), contactType: 'customer service', availableLanguage: 'English' }]
+    },
+    {
+      '@type': 'WebSite', '@id': websiteId, url: canonicalUrl, name: cfg.brand,
+      alternateName: new URL(canonicalOrigin).hostname, inLanguage: 'en-US',
+      publisher: { '@id': organizationId }
+    }
+  ]
+}).replace(/</g, '\\u003c');
 const robotsTxt = ['User-agent: *', 'Allow: /', 'Sitemap: ' + canonicalOrigin + '/sitemap.xml', ''].join('\n');
 const sitemapXml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', '  <url><loc>' + xmlEsc(canonicalUrl) + '</loc></url>', '</urlset>', ''].join('\n');
 const icon = paint("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232459E6'/%3E%3Cpath d='M7 15.5 25 7l-7.5 18-2-7.800z' fill='%23fff'/%3E%3C/svg%3E");
 
 const html = [
   '<!doctype html>',
-  '<html lang="en">',
+  '<html lang="en-US">',
   '<head>',
   '<meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -155,6 +173,7 @@ const html = [
   '<meta property="og:image" content="' + esc(socialImage) + '">',
   '<meta property="og:image:alt" content="' + esc(cfg.brand + ' Delta Air Lines flight booking and deals') + '">',
   '<meta property="og:locale" content="en_US">',
+  '<script type="application/ld+json">' + structuredData + '</script>',
   '<meta name="twitter:card" content="summary_large_image">',
   '<meta name="twitter:title" content="' + esc(title) + '">',
   '<meta name="twitter:description" content="' + esc(description) + '">',
