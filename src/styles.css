@@ -177,6 +177,10 @@ label.sw-lab{cursor:text}
 .deal-links{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:4px;border-top:1px solid #EEF2F8}
 .deal-alt,.deal-alt:hover{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-size:13.5px;font-weight:600;color:#2459E6;text-decoration:none}
 .deal-alt:hover{text-decoration:underline}
+.route-guide-index{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:18px 0 0;padding:14px 16px;border:1px solid #DCE3F0;border-radius:16px;background:#FFFFFF}
+.route-guide-index>span{color:#42516B;font-size:13px}
+.route-guide-index .deal-alt{min-height:38px;padding:0 11px;border:1px solid #D7E0EF;border-radius:999px;background:#F7F9FC;color:#174B83;font-size:13px;text-decoration:none}
+.route-guide-index .deal-alt:hover{border-color:#2459E6;background:#EFF4FF}
 .callband{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px;margin-top:40px;padding:36px 40px;border-radius:28px;background:#EAF0FF;border:1px solid #CFDBF7}
 .why{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14.5px;font-weight:500;color:#0A1730}
 .why li{display:inline-flex;align-items:center;gap:8px}
