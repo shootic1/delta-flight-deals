@@ -52,6 +52,10 @@ Edit `site.config.json`. You can do this on GitHub with the pencil button.
 Update the fares often. The page shows the date they were found, and it hides the deals by itself once the departure date has passed. For lasting SEO, prefer a custom business domain; if the public address changes, update `siteUrl` so the canonical, Open Graph URL, robots sitemap reference and sitemap all point to that same origin.
 If a setting is wrong, the Vercel build stops and its log says what to fix. The old version stays live until then.
 
+## Airport autocomplete
+
+The search boxes include active airports with scheduled service and three-letter IATA codes, including international airports such as PUJ. The current list is bundled locally, so autocomplete does not need a third-party request when a traveler searches. Data comes from [OurAirports](https://ourairports.com/data/), which releases its data to the public domain and notes that it carries no guarantee of accuracy. To refresh the list, run `python3 scripts/update-airports.py`, then `node build.js`. The updater writes `src/airports.json`; the build publishes it as `dist/airports.js`.
+
 ## Phones and tablets
 
 With `callToBookOnPhonesAndTablets` set to `true`, people on a phone or tablet can still fill in the search form. When they press Search they see a "Call to get this deal" message with their trip and a call button. They are not sent to the results site. Computers are not affected, even in a narrow window.

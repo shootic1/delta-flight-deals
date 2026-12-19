@@ -208,56 +208,10 @@ class Component extends DCLogic {
 
   airports() {
     if (!this._ap) {
-      this._ap = [
-        ['JFK', 'New York', 'NY', 'John F. Kennedy International'], ['EWR', 'Newark', 'NJ', 'Newark Liberty International'],
-        ['DFW', 'Dallas', 'TX', 'Dallas Fort Worth International'], ['IAH', 'Houston', 'TX', 'George Bush Intercontinental'],
-        ['ABQ', 'Albuquerque', 'NM', 'Albuquerque International Sunport'], ['ALB', 'Albany', 'NY', 'Albany International'],
-        ['ANC', 'Anchorage', 'AK', 'Ted Stevens Anchorage International'], ['ATL', 'Atlanta', 'GA', 'Hartsfield-Jackson Atlanta International'],
-        ['AUS', 'Austin', 'TX', 'Austin-Bergstrom International'], ['BDL', 'Hartford', 'CT', 'Bradley International'],
-        ['BHM', 'Birmingham', 'AL', 'Birmingham-Shuttlesworth International'], ['BNA', 'Nashville', 'TN', 'Nashville International'],
-        ['BOI', 'Boise', 'ID', 'Boise Airport'], ['BOS', 'Boston', 'MA', 'Boston Logan International'],
-        ['BUF', 'Buffalo', 'NY', 'Buffalo Niagara International'], ['BUR', 'Burbank', 'CA', 'Hollywood Burbank Airport'],
-        ['BWI', 'Baltimore', 'MD', 'Baltimore/Washington International'], ['CHS', 'Charleston', 'SC', 'Charleston International'],
-        ['CLE', 'Cleveland', 'OH', 'Cleveland Hopkins International'], ['CLT', 'Charlotte', 'NC', 'Charlotte Douglas International'],
-        ['CMH', 'Columbus', 'OH', 'John Glenn Columbus International'], ['CUN', 'Cancun', 'Mexico', 'Cancun International'],
-        ['CVG', 'Cincinnati', 'OH', 'Cincinnati/Northern Kentucky International'], ['DAL', 'Dallas', 'TX', 'Dallas Love Field'],
-        ['DCA', 'Washington', 'DC', 'Ronald Reagan Washington National'], ['DEN', 'Denver', 'CO', 'Denver International'],
-        ['DTW', 'Detroit', 'MI', 'Detroit Metropolitan Wayne County'], ['ECP', 'Panama City Beach', 'FL', 'Northwest Florida Beaches International'],
-        ['ELP', 'El Paso', 'TX', 'El Paso International'], ['FLL', 'Fort Lauderdale', 'FL', 'Fort Lauderdale-Hollywood International'],
-        ['GEG', 'Spokane', 'WA', 'Spokane International'], ['HNL', 'Honolulu', 'HI', 'Daniel K. Inouye International'],
-        ['HOU', 'Houston', 'TX', 'William P. Hobby Airport'], ['IAD', 'Washington', 'DC', 'Washington Dulles International'],
-        ['IND', 'Indianapolis', 'IN', 'Indianapolis International'], ['JAX', 'Jacksonville', 'FL', 'Jacksonville International'],
-        ['KOA', 'Kona', 'HI', 'Ellison Onizuka Kona International'], ['LAS', 'Las Vegas', 'NV', 'Harry Reid International'],
-        ['LAX', 'Los Angeles', 'CA', 'Los Angeles International'], ['LGA', 'New York', 'NY', 'LaGuardia Airport'],
-        ['LGB', 'Long Beach', 'CA', 'Long Beach Airport'], ['LIH', 'Lihue', 'HI', 'Lihue Airport'],
-        ['LIT', 'Little Rock', 'AR', 'Bill and Hillary Clinton National'], ['MCI', 'Kansas City', 'MO', 'Kansas City International'],
-        ['MCO', 'Orlando', 'FL', 'Orlando International'], ['MDW', 'Chicago', 'IL', 'Chicago Midway International'],
-        ['MEM', 'Memphis', 'TN', 'Memphis International'], ['MHT', 'Manchester', 'NH', 'Manchester-Boston Regional'],
-        ['MIA', 'Miami', 'FL', 'Miami International'], ['MKE', 'Milwaukee', 'WI', 'Milwaukee Mitchell International'],
-        ['MSP', 'Minneapolis', 'MN', 'Minneapolis-Saint Paul International'], ['MSY', 'New Orleans', 'LA', 'Louis Armstrong New Orleans International'],
-        ['MYR', 'Myrtle Beach', 'SC', 'Myrtle Beach International'], ['OAK', 'Oakland', 'CA', 'Oakland San Francisco Bay Airport'],
-        ['OGG', 'Maui', 'HI', 'Kahului Airport'], ['OKC', 'Oklahoma City', 'OK', 'OKC Will Rogers International'],
-        ['OMA', 'Omaha', 'NE', 'Eppley Airfield'], ['ONT', 'Ontario', 'CA', 'Ontario International'],
-        ['ORD', 'Chicago', 'IL', "Chicago O'Hare International"], ['ORF', 'Norfolk', 'VA', 'Norfolk International'],
-        ['PBI', 'West Palm Beach', 'FL', 'Palm Beach International'], ['PDX', 'Portland', 'OR', 'Portland International'],
-        ['PHL', 'Philadelphia', 'PA', 'Philadelphia International'], ['PHX', 'Phoenix', 'AZ', 'Phoenix Sky Harbor International'],
-        ['PIT', 'Pittsburgh', 'PA', 'Pittsburgh International'], ['PNS', 'Pensacola', 'FL', 'Pensacola International'],
-        ['PVD', 'Providence', 'RI', 'Rhode Island T.F. Green International'], ['RDU', 'Raleigh-Durham', 'NC', 'Raleigh-Durham International'],
-        ['RIC', 'Richmond', 'VA', 'Richmond International'], ['RNO', 'Reno', 'NV', 'Reno-Tahoe International'],
-        ['RSW', 'Fort Myers', 'FL', 'Southwest Florida International'], ['SAN', 'San Diego', 'CA', 'San Diego International'],
-        ['SAT', 'San Antonio', 'TX', 'San Antonio International'], ['SAV', 'Savannah', 'GA', 'Savannah/Hilton Head International'],
-        ['SDF', 'Louisville', 'KY', 'Louisville Muhammad Ali International'], ['SEA', 'Seattle', 'WA', 'Seattle-Tacoma International'],
-        ['SFO', 'San Francisco', 'CA', 'San Francisco International'], ['SJC', 'San Jose', 'CA', 'San Jose Mineta International'],
-        ['SJU', 'San Juan', 'PR', 'Luis Munoz Marin International'], ['SLC', 'Salt Lake City', 'UT', 'Salt Lake City International'],
-        ['SMF', 'Sacramento', 'CA', 'Sacramento International'], ['SNA', 'Orange County', 'CA', 'John Wayne Airport'],
-        ['STL', 'St. Louis', 'MO', 'St. Louis Lambert International'], ['TPA', 'Tampa', 'FL', 'Tampa International'],
-        ['TUL', 'Tulsa', 'OK', 'Tulsa International'], ['TUS', 'Tucson', 'AZ', 'Tucson International'],
-        ['HND', 'Tokyo', 'Japan', 'Haneda Airport'], ['NRT', 'Tokyo', 'Japan', 'Narita International'],
-        ['KIX', 'Osaka', 'Japan', 'Kansai International'], ['ITM', 'Osaka', 'Japan', 'Osaka Itami'],
-        ['NGO', 'Nagoya', 'Japan', 'Chubu Centrair International'], ['FUK', 'Fukuoka', 'Japan', 'Fukuoka Airport'],
-        ['CTS', 'Sapporo', 'Japan', 'New Chitose Airport'], ['OKA', 'Okinawa', 'Japan', 'Naha Airport'],
-        ['HIJ', 'Hiroshima', 'Japan', 'Hiroshima Airport']
-      ].map((a) => ({ code: a[0], city: a[1], st: a[2], name: a[3], hay: a.join(' ').toLowerCase() }));
+      const rows = typeof globalThis !== 'undefined' && Array.isArray(globalThis.AIRPORT_DATA) ? globalThis.AIRPORT_DATA : [];
+      this._ap = rows.map((a) => ({
+        code: a[0], city: a[1], st: a[2], name: a[3], country: a[4], hay: a.join(' ').toLowerCase()
+      }));
     }
     return this._ap;
   }
@@ -296,6 +250,10 @@ class Component extends DCLogic {
       const rec = (this.state.recent || []).filter((c) => c !== other);
       const pop = (this.props.popularAirports || []).filter((c) => this.ap(c) && c !== other && rec.indexOf(c) < 0);
       return { title: rec.length ? 'Recent and popular airports' : 'Popular airports', list: rec.concat(pop).slice(0, 6).map((c) => this.ap(c)).filter(Boolean) };
+    }
+    if (/^[a-z]{3}$/.test(s)) {
+      const exact = this.ap(s.toUpperCase());
+      if (exact) return { title: 'Airports', list: [exact] };
     }
     const hits = [];
     this.airports().forEach((a) => {

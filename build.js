@@ -40,6 +40,17 @@ if (fares.length) {
 const airline = cfg.airline || {};
 if (!String(cfg.legalName || '').trim()) fail('"legalName" is empty in site.config.json. The page needs to say who operates it.');
 if (!String(airline.name || '').trim() || !String(airline.website || '').trim()) fail('"airline" needs a "name" and a "website", for example "Delta Air Lines" and "delta.com".');
+let airportDb;
+try { airportDb = JSON.parse(fs.readFileSync(path.join(SRC, 'airports.json'), 'utf8')); }
+catch (e) { fail('src/airports.json is not valid JSON (' + e.message + '). Run python3 scripts/update-airports.py.'); }
+const airportData = Array.isArray(airportDb.airports) ? airportDb.airports : [];
+if (!airportData.length || airportDb.airportCount !== airportData.length) fail('src/airports.json has no valid airport list or its airportCount is out of date.');
+const airportCodes = new Set();
+airportData.forEach((a) => {
+  if (!Array.isArray(a) || a.length < 5 || !/^[A-Z]{3}$/.test(String(a[0] || '')) || !String(a[1] || '').trim() || !String(a[3] || '').trim()) fail('src/airports.json has an invalid airport record.');
+  if (airportCodes.has(a[0])) fail('src/airports.json contains duplicate IATA code ' + a[0] + '.');
+  airportCodes.add(a[0]);
+});
 const destinations = Array.isArray(cfg.destinations) ? cfg.destinations : [];
 if ('callToBookOnPhonesAndTablets' in cfg && typeof cfg.callToBookOnPhonesAndTablets !== 'boolean') fail('"callToBookOnPhonesAndTablets" must be true or false, without quotes.');
 destinations.forEach((d) => {
@@ -91,7 +102,7 @@ const logicSrc = read('logic.js');
 const template = paint(read('template.html'));
 const css = paint(read('styles.css'));
 
-const box = { console };
+const box = { console, AIRPORT_DATA: airportData };
 box.globalThis = box;
 vm.createContext(box);
 vm.runInContext(runtimeSrc, box, { filename: 'runtime.js' });
@@ -99,7 +110,7 @@ vm.runInContext(logicSrc + '\n;globalThis.Component = Component;', box, { filena
 
 const page = new box.Component(props);
 fares.forEach((f) => {
-  if (!page.ap(f.from) || !page.ap(f.to)) fail('Deal ' + f.from + ' to ' + f.to + ' uses an airport code the page does not know. Use a 3-letter code from the airport list in src/logic.js.');
+  if (!page.ap(f.from) || !page.ap(f.to)) fail('Deal ' + f.from + ' to ' + f.to + ' uses an airport code the page does not know. Check src/airports.json.');
   if (!(Number(f.price) > 0)) fail('Deal ' + f.from + ' to ' + f.to + ' needs a price as a number, for example 187.');
 });
 destinations.forEach((d) => { if (!page.ap(d.code)) fail('Destination ' + d.city + ' uses an airport code the page does not know: ' + d.code); });
@@ -161,6 +172,7 @@ const html = [
   '</head>',
   '<body>',
   '<div id="app">' + bodyHtml + '</div>',
+  '<script src="airports.js" defer></script>',
   '<script src="app.js" defer></script>',
   '</body>',
   '</html>',
@@ -182,10 +194,11 @@ fs.mkdirSync(path.join(OUT, 'images'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
 fs.writeFileSync(path.join(OUT, 'styles.css'), css);
 fs.writeFileSync(path.join(OUT, 'app.js'), runtimeSrc + '\n' + logicSrc + '\n' + boot);
+fs.writeFileSync(path.join(OUT, 'airports.js'), 'globalThis.AIRPORT_DATA = ' + JSON.stringify(airportData) + ';\n');
 fs.readdirSync(path.join(SRC, 'images')).forEach((f) => fs.copyFileSync(path.join(SRC, 'images', f), path.join(OUT, 'images', f)));
 fs.writeFileSync(path.join(OUT, 'robots.txt'), robotsTxt);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemapXml);
 
 const kb = (f) => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB';
-console.log('Built dist/  index.html ' + kb('index.html') + ', app.js ' + kb('app.js') + ', styles.css ' + kb('styles.css') + ', robots.txt, sitemap.xml');
-console.log('Airline: ' + airline.name + ' | Theme: ' + themeName + ' | Brand: ' + cfg.brand + ' | Phone: ' + cfg.phone + ' | Deals shown: ' + page.renderVals().deals.length + (callToBook ? ' | Phones and tablets: call to book' : '') + (cfg.hideFromSearchEngines ? ' | Hidden from search engines' : ''));
+console.log('Built dist/  index.html ' + kb('index.html') + ', app.js ' + kb('app.js') + ', airports.js ' + kb('airports.js') + ', styles.css ' + kb('styles.css') + ', robots.txt, sitemap.xml');
+console.log('Airline: ' + airline.name + ' | Airports: ' + airportData.length.toLocaleString('en-US') + ' | Theme: ' + themeName + ' | Brand: ' + cfg.brand + ' | Phone: ' + cfg.phone + ' | Deals shown: ' + page.renderVals().deals.length + (callToBook ? ' | Phones and tablets: call to book' : '') + (cfg.hideFromSearchEngines ? ' | Hidden from search engines' : ''));
